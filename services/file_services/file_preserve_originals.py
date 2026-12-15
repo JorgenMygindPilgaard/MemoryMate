@@ -11,7 +11,7 @@ from services.file_services.file_split_name import splitFileName
 from services.file_services.file_get_list import getFileList
 from services.metadata_services.metadata import FileMetadata
 from services.stack_services.stack import Stack
-
+from services.file_services.path_get_originals_path import getOriginalsPath, getPhotosPath, isOriginalsPath,filterAwayOriginals
 
 class PreserveOriginals(QObject):
     progress_init_signal = pyqtSignal(int)       # Sends number of entries to be processed
@@ -22,8 +22,13 @@ class PreserveOriginals(QObject):
     def __init__(self,target, await_start_signal=False):
         # target is a folder
         super().__init__()
-        self.target=target
+
+        if isOriginalsPath(target):
+            self.target = getPhotosPath(target)
+        else:
+            self.target = target
         self.delay = 1
+        self.await_start_signal = await_start_signal
         if not await_start_signal:
             self.start()
 
@@ -64,8 +69,9 @@ class PreserveOriginals(QObject):
             return
 
         # Create originals folder if it does not exist
-        originals_path = self.target + '/' + Texts.get('originals_folder_name')
+        originals_path = getOriginalsPath(self.target)
         os.makedirs(originals_path,exist_ok=True)  #Create originals folder if it is missing
+
 
         # Get files from originals folder
         file_name_pattern = ["*." + filetype for filetype in Settings.get('file_types')]
@@ -73,7 +79,7 @@ class PreserveOriginals(QObject):
         original_raw_files, original_non_raw_files = self.getRawNonRawByBaseName(original_files)
 
         # Get files from target-folder
-        target_files = getFileList(self.target,pattern=file_name_pattern)  #Image files in target-folder
+        target_files = filterAwayOriginals(getFileList(self.target,pattern=file_name_pattern))
         target_raw_files, target_non_raw_files = self.getRawNonRawByBaseName(target_files)
 
 
@@ -120,7 +126,7 @@ class PreserveOriginals(QObject):
             while to_file_metadata.getStatus() != '':
                 time.sleep(self.delay)
             from_file_logical_tag_values=from_file_metadata.getLogicalTagValues(filter_writable_only=True)
-            to_file_metadata.setLogicalTagValues(from_file_logical_tag_values)
+            to_file_metadata.setLogicalTagValues(logical_tag_values=from_file_logical_tag_values)
 
         # Delete originals from target-folder if non-original exists in target folder
         for base_name in target_raw_files:

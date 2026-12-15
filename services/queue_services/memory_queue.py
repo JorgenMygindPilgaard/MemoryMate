@@ -35,6 +35,29 @@ class MemoryQueue(QObject):
                 data = None
             return data
 
+    def deleteEntries(self, delete_criteria):
+        with QMutexLocker(self.queue_mutex):
+            if self.queue_size == 0:
+                return []
+            old_queue_size = self.queue_size
+
+            deleted_entries = []
+            remaining_entries = []
+            for entry in self.queue:
+                if all(
+                    key in entry and entry[key] == value
+                    for key, value in delete_criteria.items()
+                ):
+                    deleted_entries.append(entry)
+                else:
+                    remaining_entries.append(entry)
+            self.queue = remaining_entries
+
+            self.queue_size = len(self.queue)
+            if not self.queue_size == old_queue_size:
+                self.queue_size_changed.emit(self.queue_size)
+            return deleted_entries
+
     def dequeue_commit(self):
         with QMutexLocker(self.queue_mutex):
             self.queue = self.queue[1:]
@@ -44,7 +67,7 @@ class MemoryQueue(QObject):
     def quitPrepare(self):
         pass
 
-    def change_queue(self,queue_changes=[]):  # queue_changes = [{'find': {<find_key1>: <find_key1_value>, <find_key2>: <find_key2_value>...}, 'change':{<change_key1>: <change_key1_value>, <change_key2>: <change_key2_value>...}}]
+    def changeQueue(self,queue_changes=[]):  # queue_changes = [{'find': {<find_key1>: <find_key1_value>, <find_key2>: <find_key2_value>...}, 'change':{<change_key1>: <change_key1_value>, <change_key2>: <change_key2_value>...}}]
         if queue_changes == []:
             return
 

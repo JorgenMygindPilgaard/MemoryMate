@@ -1,3 +1,4 @@
+import os
 import time
 from collections import OrderedDict
 
@@ -7,10 +8,12 @@ from configuration.settings import Settings
 from services.file_services.file_get_sidecar_files import fileGetSidecarFiles
 from services.file_services.file_rename import FileRenamer
 from services.file_services.file_get_list import getFileList
+from services.log_services.log import Log
 from services.metadata_services.exiftool_wrapper import ExifTool
 from services.metadata_services.metadata import FileMetadata
 from services.stack_services.stack import Stack
 from services.queue_services.queue import Queue
+from services.file_services.path_get_originals_path import getOriginalsPath, getPhotosPath
 
 
 class StandardizeFilenames(QObject):
@@ -37,7 +40,20 @@ class StandardizeFilenames(QObject):
     def __init__(self,target, prefix='', number_pattern='nnn', suffix='',await_start_signal=False):
         super().__init__()
         self.delay = 1
-        self.target=target
+        if target is None:
+            return
+        if isinstance(target, list):
+            self.target=target
+        else:
+            self.target = [target]
+
+        # Check that only folders has been selected, an no files
+        self.error = None
+        for entry in self.target:
+            if not os.path.isdir(entry):
+                self.error = Exception("Please only select folder(s). Selecting files is not allowed")
+                break
+
         self.prefix=prefix
         self.number_pattern=number_pattern
         self.suffix=suffix
@@ -46,20 +62,27 @@ class StandardizeFilenames(QObject):
 
 
     def start(self):
+        if self.error:
+            self.error_signal.emit(self.error, False)
+            self.done_signal.emit()
+            return
         file_name_pattern=[]
         for filetype in Settings.get('file_types'):
             file_name_pattern.append("*."+filetype)
 
         self.target_file_names = []
-        if isinstance(self.target, list):
-            for file_path in self.target:
-                self.target_file_names.extend(
-                    getFileList(root_folder=file_path, recursive=True, pattern=file_name_pattern))
-        else:
-            self.target_file_names.extend(
-                getFileList(root_folder=self.target, recursive=True, pattern=file_name_pattern))
+        for file_path in self.target:
+            self.target_file_names.extend(getFileList(root_folder=file_path, recursive=True, pattern=file_name_pattern))
+            originals_path = getOriginalsPath(file_path)
+            if originals_path is not None:
+                self.target_file_names.extend(getFileList(root_folder=originals_path, recursive=True, pattern=file_name_pattern))
+            else:
+                photos_path = getPhotosPath(file_path)
+                if photos_path is not None:
+                    self.target_file_names.extend(
+                        getFileList(root_folder=photos_path, recursive=True, pattern=file_name_pattern))
 
-        file_count=len(self.target_file_names)     # What takes time is 1. Read metadata for files, 2. Write original filename to metadata
+        file_count=len(self.target_file_names)     # What takes time is Read metadata for files
 
         # Instanciate file metadata instances for all files
         files = []
@@ -71,7 +94,8 @@ class StandardizeFilenames(QObject):
 
         # Read metadata for the files. Needed for sorting by time
         for index, file_name in enumerate(reversed(self.target_file_names)):
-            self.progress_signal.emit(index+1)
+            FileMetadata.getInstance(file_name)
+        for index, file_name in enumerate(self.target_file_names):
             file_metadata = FileMetadata.getInstance(file_name)
             while file_metadata.getStatus() != '':
                 time.sleep(self.delay)
@@ -79,6 +103,7 @@ class StandardizeFilenames(QObject):
             if file_date is None:
                 file_date = ''
             files.append({"file_name": file_name, "path": file_metadata.path, "name_alone": file_metadata.name_alone, "name_prefix": file_metadata.name_prefix, "name_postfix": file_metadata.name_postfix, "type": file_metadata.getFileType(), "date": file_date})
+            self.progress_signal.emit(index+1)
 
         # Try find date on at least one of the files (Raw or jpg) and copy to the other
         sorted_files = sorted(files, key=lambda x: (x['name_alone'], x['date']), reverse=True)       # Sort files in reverse order to get the file with date first
@@ -139,56 +164,42 @@ class StandardizeFilenames(QObject):
                     file['new_file_name'] = new_file_name
 
         # Collect files for renaming
-        print("Debug: Collecting files for renaming")
         files_for_renaming = []
         seen_old_sidecar_file_names = set()
-        print("Debug: -files = ",files)
         for file in files:
             file_name = file.get('file_name')
             new_file_name = file.get('new_file_name')
             if new_file_name != file_name:
                 files_for_renaming.append({'old_name': file_name, 'new_name': new_file_name})
-                print("Debug: -Appending sidecar files for "+file_name)
                 sidecar_files_dictionary = fileGetSidecarFiles(file_name,filename_only=True)
-                print("Debug: Found the following sidecar files:")
-                print(sidecar_files_dictionary)
                 if sidecar_files_dictionary:
                     old_name_alone = file.get('name_alone')
                     new_name_alone = file.get('new_name_alone')
                     for sidecar_source_id,sidecar_files in sidecar_files_dictionary.items():
-                        print("Debug: Loop-pass for sidecar_source_id "+sidecar_source_id)
-                        print("Debug: -containing these files:")
-                        print(sidecar_files)
                         if sidecar_files:
                             for sidecar_file in sidecar_files:
-                                print("Debud: Loop-pass for sidecar "+sidecar_file)
                                 sidecar_file_name = file.get('path') + sidecar_file
-                                print("Debug: -sidecar_file_name is "+sidecar_file_name)
                                 if sidecar_file_name in seen_old_sidecar_file_names:
                                     continue
                                 seen_old_sidecar_file_names.add(sidecar_file_name)
-                                print("Debug: Added "+sidecar_file_name+" in seen_old_sidecar_file_names")
-                                print("Debug: Ready to construct new_sidecar_filename from:")
-                                print("Debug: -path = " + file.get('path'))
-                                print("Debug: -sidecar_file = " + sidecar_file)
-                                print("Debug: -old_name_alone = " + old_name_alone)
-                                print("Debug: -new_name_alone = " + new_name_alone)
                                 new_sidecar_file_name = file.get('path') + sidecar_file.replace(old_name_alone,new_name_alone,1)
-                                print("Debug: Constructed new sidecar file "+new_sidecar_file_name)
                                 files_for_renaming.append({'old_name': sidecar_file_name, 'new_name': new_sidecar_file_name})
-        print("Debug: Done collecting files for renaming:")
-        print(files_for_renaming)
 
         # Rename files
 
         if files_for_renaming != []:
-            renamer= FileRenamer.getInstance(files_for_renaming)
+            # Create Log-entry
+            operation = Log.getInstance('metadata_operations_log').createOperation('log_standardize_filenames',data={"target": self.target,"prefix": self.prefix,"number_pattern": self.number_pattern,"suffix": self.suffix})
+            renamer= FileRenamer.getInstance(files_for_renaming,operation_id=operation.id)
             try:
                 metadata_write_queue = Queue.getInstance('metadata.write')
-                metadata_write_queue.pause()  # Make sure not to collide with update of metadata
-#                ExifTool.waitUntillReady(process_id='WRITE')  # Wait untill write is ready
+                queue_is_paused = metadata_write_queue.isPaused()   # Check if queue is already paused
+                if not queue_is_paused:
+                    metadata_write_queue.pause()  # Make sure not to collide with update of metadata
+#                   ExifTool.waitUntillReady(process_id='WRITE')  # Wait untill write is ready
                 renamer.start()
-                metadata_write_queue.resume()  # Start Queue-worker again
+                if not queue_is_paused:
+                    metadata_write_queue.resume()  # Start Queue-worker again
             except Exception as e:
                 self.error_signal.emit(e,False)
                 self.done_signal.emit()

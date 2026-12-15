@@ -1,5 +1,7 @@
+import copy
 import os
 import time
+import shutil
 from PyQt6.QtCore import QMutex,QRecursiveMutex, QMutexLocker
 
 from configuration.language import Texts
@@ -16,6 +18,7 @@ from services.metadata_services.metadata_value_classes import *
 from services.file_services.file_get_original import fileGetOriginal
 from services.integration_services.garmin_integration import GarminIntegration
 from repository.gps_location_repo.gps_location_api import GpsApi
+from services.log_services.log import Log
 
 class FileMetadata():
 #   app_path = sys.argv[0]
@@ -27,7 +30,7 @@ class FileMetadata():
     exif_configuration = os.path.join(Paths.get('resources'), 'exiftool_memory_mate.cfg')
     service_users = {}    # Contains buffered values for service_name, user_name, user_id. Service could be garmin_connect. It is populated at first use
     get_instance_mutex = QMutex()
-
+    volume_use_exif_workarea = {}
 
 
     if not os.path.isfile(exif_configuration):
@@ -74,15 +77,14 @@ class FileMetadata():
         with QMutexLocker(FileMetadata.get_instance_mutex):
             file_metadata = FileMetadata.instance_index.get(file_name)
             if file_metadata is None:
-                file_metadata = FileMetadata.instance_index.get(file_name)
-                if file_metadata is None:
-                    FileMetadata.getInstance_active = True
-                    file_metadata = FileMetadata(file_name)
-                    FileMetadata.getInstance_active = False
+                FileMetadata.getInstance_active = True
+                file_metadata = FileMetadata(file_name)
+                FileMetadata.getInstance_active = False
             return file_metadata
 
     @staticmethod
     def processWriteQueueEntry(queue_entry):    # metadata.write Queue calls this method for processing
+        operation_id = queue_entry.get('operation_id')
         file = queue_entry.get('file')
         logical_tag_values = queue_entry.get('logical_tag_values')
         force_rewrite = queue_entry.get('force_rewrite')
@@ -94,7 +96,7 @@ class FileMetadata():
                 while file_metadata.getStatus() != '':    # If instance being processed, wait for it to finalize
                     status = file_metadata.getStatus()     # Line added to be able to see status during debugging
                     time.sleep(1)
-            file_metadata.save(force_rewrite)
+            file_metadata.save(force_rewrite=force_rewrite, operation_id=operation_id)
         except FileNotFoundError:
             pass
 
@@ -247,8 +249,6 @@ class FileMetadata():
 
                 pending_tags = []
                 pending_logical_tags = []
-
-
 
                 file_names_tags = {}  # A dictionary with image-file-name and it's tags plus sidecar file-name(s) and it's/their tags
                 api_tags = {}  # A dictionary with tags to be read from api, with corresponding source_id (e.g. GpsApi)
@@ -404,7 +404,8 @@ class FileMetadata():
     #        self.__patchLogicalTagValuesFromOriginals()    # If a new Lightroom-export has overwritten jpg, the custom XMP-tags (MemoryMate version, save-date/time, description_only) are lost. These are recreated from original
             self.__updateLogicalTagValuesFromQueue()   #Sets self.is_virgin to False, if file found in Queue
             self.__updateLogicalTagValuesFromFallbackTags()
-            self.__updateReferenceTags()
+            self.__updateReferenceTags(self.logical_tag_instances, also_update_writable_reference_tags=True)
+            self.__updateReferenceTags(self.saved_logical_tag_instances,also_update_writable_reference_tags=False)
             self.__updateTagValuesFromLogicalTagValues()       # Find how tag-values would look like after save
 
             # Read fallback_tag (if assigned) into missing logical tags
@@ -412,15 +413,36 @@ class FileMetadata():
             FileMetadataReadyEmitter.getInstance().emit(self.file_name)
             return 'DATA READ'
 
+    def updateLogicalTagValuesAfterQueueRollBack(self):
+        # When an operation is deleted from the queue, the logical tag values need to reflect that
+        old_logical_tag_values = self.getLogicalTagValues()
+        if self.metadata_status != '':  # Means that data has not yet been read
+            return  # Normal read will take care
+
+        with QMutexLocker(self.data_mutex):
+            self.metadata_status = 'READING'
+            self.logical_tag_instances = copy.deepcopy(self.saved_logical_tag_instances)
+            self.tag_values = copy.deepcopy(self.saved_tag_values)
+            self.__updateLogicalTagValuesFromQueue()   #Sets self.is_virgin to False, if file found in Queue
+            self.__updateLogicalTagValuesFromFallbackTags()
+            self.__updateReferenceTags(self.logical_tag_instances, also_update_writable_reference_tags=True)
+            self.__updateTagValuesFromLogicalTagValues()       # Find how tag-values would look like after save
+            self.metadata_status = ''
+
+        new_logical_tag_values = self.getLogicalTagValues()
+        if new_logical_tag_values != old_logical_tag_values:
+            self.change_signal.emit(self.file_name, old_logical_tag_values, new_logical_tag_values)
+        return 'DATA READ'
+
     def __updateLogicalTagValuesFromFallbackTags(self):
-        if self.is_virgin:
-            for logical_tag in self.logical_tags_missing_value:
-                fallback_tag = Settings.get('logical_tags').get(logical_tag).get('fallback_tag')
-                if fallback_tag:
-                    fallback_tag_instance = self.logical_tag_instances.get(fallback_tag)
-                    fallback_tag_value = fallback_tag_instance.getValue() if fallback_tag_instance is not None else None
-                    if fallback_tag_value:
-                        self.logical_tag_instances[logical_tag].setValue(fallback_tag_value)
+            if self.is_virgin:
+                for logical_tag in self.logical_tags_missing_value:
+                    fallback_tag = Settings.get('logical_tags').get(logical_tag).get('fallback_tag')
+                    if fallback_tag:
+                        fallback_tag_instance = self.logical_tag_instances.get(fallback_tag)
+                        fallback_tag_value = fallback_tag_instance.getValue() if fallback_tag_instance is not None else None
+                        if fallback_tag_value:
+                            self.logical_tag_instances[logical_tag].setValue(fallback_tag_value)
 
     def __splitTag(self,full_logical_tag):
         if "." in full_logical_tag:
@@ -458,13 +480,16 @@ class FileMetadata():
             original_logical_tag_values = original_file_metadata.getLogicalTagValues()
             self.__updateLogicalTagValues(original_logical_tag_values, overwrite=False)
 
-    def __updateReferenceTags(self):
+    def __updateReferenceTags(self,logical_tag_instances,also_update_writable_reference_tags=False):
         new_line = False
         logical_tags_tags = Settings.get('file_type_tags').get(self.type.lower())  #Logical_tags for filetype with corresponding tags
         if logical_tags_tags is None:
             return
         for logical_tag in logical_tags_tags:
             if not (Settings.get('logical_tags') or {}).get(logical_tag, {}).get("reference_tag"):    #Continue if not a reference tag
+                continue
+            access = (Settings.get('logical_tags') or {}).get(logical_tag, {}).get("access") or ""
+            if not "Write" in access and not also_update_writable_reference_tags:                   # Continue if a writable tag, and these should not be updated
                 continue
 
             logical_tag_value = ''
@@ -499,7 +524,7 @@ class FileMetadata():
                                 label = ""
                         else:
                             label = ""
-                        ref_logical_tag_instance = self.logical_tag_instances.get(ref_logical_tag)
+                        ref_logical_tag_instance = logical_tag_instances.get(ref_logical_tag)
                         ref_logical_tag_value = ref_logical_tag_instance.getValue() if ref_logical_tag_instance is not None else None
                         if type(ref_logical_tag_value) == str:
                             if ref_logical_tag_value != "":
@@ -514,7 +539,7 @@ class FileMetadata():
                                 ref_logical_tag_value_str = ', '.join(ref_logical_tag_value)
                                 logical_tag_value += tag_separator_this + label + prefix + ref_logical_tag_value_str + postfix
                                 new_line = tag_content.get('new_line')
-            logical_tag_instance  = self.logical_tag_instances.get(logical_tag)
+            logical_tag_instance  = logical_tag_instances.get(logical_tag)
             if logical_tag_instance is not None:
                 logical_tag_instance.setValue(logical_tag_value)
 
@@ -539,7 +564,65 @@ class FileMetadata():
                         if 'Write' in tag_access:
                             self.tag_values[tag] = self.logical_tag_instances[logical_tag].getExifValue(tag)
 
-    def setLogicalTagValues(self,logical_tag_values,overwrite=True,force_rewrite = False):
+    def __writeWithExifTool(self,tag_values):
+        use_exif_workarea = FileMetadata.volume_use_exif_workarea.get(os.stat(self.file_name).st_dev)
+
+        # Make entry for volume with workarea, if file is there, to prevent using workarea for files in this volume
+        if use_exif_workarea is None:
+            if os.stat(self.file_name).st_dev == os.stat(Paths.get("exif_work_area")).st_dev:
+                FileMetadata.volume_use_exif_workarea[os.stat(self.file_name).st_dev] = {"use_workarea": False,"duration_workarea": 0,"duration_direct": 0}
+                use_exif_workarea = FileMetadata.volume_use_exif_workarea.get(os.stat(self.file_name).st_dev)
+
+        # Test speed of both methods for this file, if speed has not been tested for this volume before
+        if use_exif_workarea is None:
+
+            # Preserve original file
+            original_file_name = Paths.get("exif_work_area") + '/' + os.path.basename(self.file_name)
+            shutil.copy2(self.file_name, original_file_name)
+
+            # Test time for update using workarea
+            start = time.perf_counter()
+            exif_work_file_name = Paths.get("exif_work_area") + '/work_' + os.path.basename(self.file_name)
+            shutil.copy2(self.file_name, exif_work_file_name)
+            with ExifTool(executable=self.exif_executable, configuration=self.exif_configuration) as ex:
+                ex.setTags(exif_work_file_name, tag_values, 'WRITE')
+            shutil.copy2(exif_work_file_name, self.file_name)
+            os.remove(exif_work_file_name)
+            end = time.perf_counter()
+            duration_workarea = end - start
+
+            # Recover original file
+            shutil.copy2(original_file_name,self.file_name)
+            os.remove(original_file_name)
+
+            # Test time for update directly on volume (At the same time the file is updated)
+            start = time.perf_counter()
+            with ExifTool(executable=self.exif_executable, configuration=self.exif_configuration) as ex:
+                ex.setTags(self.file_name, tag_values, 'WRITE')
+            end = time.perf_counter()
+            duration_direct = end - start
+
+            if duration_direct > duration_workarea:
+                FileMetadata.volume_use_exif_workarea[os.stat(self.file_name).st_dev] = {"use_workarea":True,"duration_workarea": duration_workarea, "duration_direct": duration_direct}
+            else:
+                FileMetadata.volume_use_exif_workarea[os.stat(self.file_name).st_dev] = {"use_workarea":False,"duration_workarea": duration_workarea, "duration_direct": duration_direct}
+
+        # Use exif workarea, as it has been tested the fastest before for this volume
+        elif use_exif_workarea.get("use_workarea") is True:
+            exif_work_file_name = Paths.get("exif_work_area") + '/' + os.path.basename(self.file_name)
+            shutil.copy2(self.file_name, exif_work_file_name)
+            with ExifTool(executable=self.exif_executable, configuration=self.exif_configuration) as ex:
+                ex.setTags(exif_work_file_name, tag_values, 'WRITE')
+            shutil.copy2(exif_work_file_name, self.file_name)
+            os.remove(exif_work_file_name)
+
+        # Use direct update, as it has been tested the fastest for this drive before
+        else:
+            with ExifTool(executable=self.exif_executable, configuration=self.exif_configuration) as ex:
+                ex.setTags(self.file_name, tag_values, 'WRITE')
+
+
+    def setLogicalTagValues(self,logical_tag_values,operation_id=None,overwrite=True,force_rewrite = False):
         with QMutexLocker(self.data_mutex):
             due_for_queuing=False
 
@@ -549,7 +632,7 @@ class FileMetadata():
 
                 # Update all logical tags and then tags
                 self.__updateLogicalTagValues(logical_tag_values,overwrite)
-                self.__updateReferenceTags()
+                self.__updateReferenceTags(self.logical_tag_instances,also_update_writable_reference_tags=True)
                 self.__updateTagValuesFromLogicalTagValues()  # Find how tag-values would look like after save
 
 
@@ -572,7 +655,7 @@ class FileMetadata():
                     unique_data = {'file': self.file_name, 'overwrite': overwrite, 'logical_tag_values': logical_tag_values,'force_rewrite': force_rewrite}
                 else:
                     unique_data = None
-                metadata_write_queue.enqueue({'file': self.file_name, 'overwrite': overwrite,'logical_tag_values': logical_tag_values, 'force_rewrite': force_rewrite},unique_data)
+                metadata_write_queue.enqueue({'operation_id':operation_id,'file': self.file_name, 'overwrite': overwrite,'logical_tag_values': logical_tag_values, 'force_rewrite': force_rewrite},unique_data)
                 self.file_status = ''
                 metadata_write_queue.start()
 
@@ -588,7 +671,7 @@ class FileMetadata():
                 FileMetadata.instance_index[new_file_name] = self
                 del FileMetadata.instance_index[old_file_name]
 
-    def save(self,force_rewrite=False):
+    def save(self,force_rewrite=False,operation_id=None):
         with QMutexLocker(self.data_mutex):
             if self.metadata_status != '':
                 raise Exception('Metadata not yet read. status is ' + self.metadata_status)
@@ -599,9 +682,12 @@ class FileMetadata():
                 self.file_status = 'WRITING'
                 logical_tags_tags = Settings.get('file_type_tags').get(self.type.lower())
                 tag_values = {}
+                logical_tag_changes = {}
                 for logical_tag in self.logical_tag_instances:
                     logical_tag_value = logical_tag_values.get(logical_tag)
                     saved_logical_tag_value = saved_logical_tag_values.get(logical_tag)
+                    if saved_logical_tag_value != logical_tag_value:
+                        logical_tag_changes[logical_tag] = {"old_value":saved_logical_tag_value, "new_value":logical_tag_value}    # Changes to be logged
                     if logical_tag_value != saved_logical_tag_value or force_rewrite or self.is_virgin:  # New value to be saved
                         logical_tag_tags = logical_tags_tags.get(logical_tag)  # All physical tags for logical tag"
                         for tag in logical_tag_tags:
@@ -613,8 +699,13 @@ class FileMetadata():
                                     tag_values[tag] = self.tag_values.get(tag)    # self.tag_values already updated with latest value
                 if tag_values != {} and tag_values is not None:
                     tag_values['XMP:MemoryMateTagsHash'] = self.tag_values['XMP:MemoryMateTagsHash'] = self.getTagsHash()   # Hashes only tags with value
-                    with ExifTool(executable=self.exif_executable, configuration=self.exif_configuration) as ex:
-                        ex.setTags(self.file_name, tag_values,'WRITE')
+                    self.__writeWithExifTool(tag_values)
+
+                # Log changes by merging in existing operation
+                operation = Log.getInstance('metadata_operations_log').getOperation(operation_id)
+                if operation and logical_tag_values != {} and logical_tag_values != {}:
+                    operation.mergeInfo({"data":{"changes":{self.file_name: logical_tag_changes}}})
+
                 self.saved_logical_tag_instances = copy.deepcopy(self.logical_tag_instances)
                 self.saved_tag_values = copy.deepcopy(self.tag_values)
                 self.file_status = ''

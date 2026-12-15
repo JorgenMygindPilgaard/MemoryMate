@@ -1,19 +1,24 @@
 import os
+
+from configuration.language import Texts
 from configuration.paths import Paths
 
 from PyQt6.QtCore import QEvent, Qt
 from PyQt6.QtGui import QIcon
 from PyQt6.QtWidgets import QDialog, QVBoxLayout, QLabel, QComboBox, QHBoxLayout, QPushButton, QMainWindow, QWidget, \
-    QApplication
+    QApplication, QMessageBox
 
 from configuration.settings import Settings
 from services.integration_services.garmin_integration import GarminIntegration
+from services.release_services.release_installer import releaseInstaller
 from view.ui_components.file_preview import FilePreview
 from services.metadata_services.exiftool_wrapper import ExifTool
 from services.metadata_services.metadata import FileMetadata
 from services.queue_services.queue import Queue
 from view.ui_components.file_metadata_update_queue_status import QueueStatusMonitor
 from view.ui_components.garmin_integration_status import GarminIntegrationStatusMonitor
+from view.ui_components.help_icon import HelpIcon
+from view.ui_components.log_icon import LogIcon
 from view.windows.file_list import FileList
 from view.windows.file_panel import FilePanel
 from view.ui_components.settings_wheel import SettingsWheeel
@@ -96,10 +101,23 @@ class MainWindow(QMainWindow):
         # if Settings.get("garmin_integration_active"):
         #     GarminIntegration.getInstance().start()
 
+        # Log-icon layout in top line of main window
+        self.log_icon_layout = QHBoxLayout()
+        self.log_icon = LogIcon(self)
+        self.log_icon_layout.addWidget(self.log_icon)
+        self.log_icon_layout.setAlignment(Qt.AlignmentFlag.AlignLeft)
+
         # Clickable settings-wheel in top line of main window
         self.settings_wheel_layout = QHBoxLayout()
-        self.settings_wheel_layout.addWidget(SettingsWheeel())
+        self.settings_wheel = SettingsWheeel(self)
+        self.settings_wheel_layout.addWidget(self.settings_wheel)
         self.settings_wheel_layout.setAlignment(Qt.AlignmentFlag.AlignRight)
+
+        # Help icon in top line of main window
+        self.help_icon_layout = QHBoxLayout()
+        self.help_icon = HelpIcon(self)
+        self.help_icon_layout.addWidget(self.help_icon)
+        self.help_icon_layout.setAlignment(Qt.AlignmentFlag.AlignRight)
 
         # File list (Left part of MainWindow)
         self.file_list = FileList(dir_path='')
@@ -125,7 +143,9 @@ class MainWindow(QMainWindow):
         file_section_layout.addLayout(file_panel_layout)
         file_panel_layout.addWidget(self.file_panel)
         controll_line_layout.addLayout(self.metadata_write_queue_status_monitor)
+        controll_line_layout.addLayout(self.log_icon_layout)
         controll_line_layout.addLayout(self.garmin_integration_status_monitor)
+        controll_line_layout.addLayout(self.help_icon_layout)
         controll_line_layout.addLayout(self.settings_wheel_layout)
         main_widget.setLayout(main_layout)
         self.setGeometry(100, 100, 1600, 800)
@@ -134,7 +154,6 @@ class MainWindow(QMainWindow):
             is_maximized = True
         if is_maximized:
             self.showMaximized()
-
         self.file_panel.installEventFilter(self)
 
 
@@ -147,7 +166,37 @@ class MainWindow(QMainWindow):
                 return True
         return super().eventFilter(source, event)
 
+    def showNewReleaseAvailable(self, version, _release_url):
+        msg_box = QMessageBox(self)
+        msg_box.setWindowTitle(Texts.get("release_check_update_available"))
+        msg_box.setText(Texts.get("release_check_new_release_available").replace("<new_release>", version) + ". " + Texts.get("release_check_current_release").replace("<old_release>", Settings.get("version")))
+        msg_box.setStandardButtons(QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No )
+        msg_box.setDefaultButton(QMessageBox.StandardButton.Yes)
+        msg_box.button(QMessageBox.StandardButton.Yes).setText(
+            Texts.get("release_check_update_now")
+        )
+        msg_box.button(QMessageBox.StandardButton.No).setText(
+            Texts.get("release_check_update_later")
+        )
+        answer = msg_box.exec()
+
+        if answer == QMessageBox.StandardButton.Yes:
+            releaseInstaller(version)
+
     def closeEvent(self, event):
+        log_viewer = self.log_icon.log_viewer
+        if log_viewer is not None:
+            details_viewer = getattr(log_viewer, "details_viewer", None)
+            if details_viewer is not None:
+                details_viewer.close()
+            log_viewer.close()
+
+        if self.settings_wheel.settings_window is not None:
+            self.settings_wheel.settings_window.close()
+
+        if self.help_icon.readme_window is not None:
+            self.help_icon.readme_window.close()
+
         self.file_panel.saveMetadata()  # Saves metadata if changed
         self.ui_status.setParameters({'current_file': self.file_panel.file_name,
                                       'open_folders': self.file_list.getOpenFolders(),

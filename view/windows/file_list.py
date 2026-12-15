@@ -21,6 +21,7 @@ from view.windows.folder_selector import FolderSelectorDialog
 from view.windows.input_file_name_pattern import InputFileNamePattern
 from view.ui_components.progress_bar import ProgressBarWidget
 from services.utility_services.parameter_manager import ParameterManager
+from services.log_services.log import Log
 
 
 class FileList(QTreeView):
@@ -285,7 +286,10 @@ class FileList(QTreeView):
                 target = list(set(target))  # Remove duplicate filenames. Row contains one index per column
                 self.clearSelection()
                 target_logical_tags = ["geo_location"]
-                self.copier = CopyLogicalTags(("tag", "Garmin:GPSPosition"), target, target_logical_tags, await_start_signal=True)
+                source=("tag", "Garmin:GPSPosition")
+                source_for_log={"logical_tag":"Garmin:GPSPosition"}
+                operation = Log.getInstance('metadata_operations_log').createOperation('log_paste_geo_location_from_garmin',data={"source":source_for_log,"target":target,"target_logical_tags":target_logical_tags})
+                self.copier = CopyLogicalTags(source, target, target_logical_tags, operation_id=operation.id,await_start_signal=True)
                 self.progress_bar = ProgressBarWidget(Texts.get('progress_bar_title_paste_metadata'), self.copier)  # Progress-bar will start worker
                 self.source = []
         elif action_id == 'patch_geo_location_from_garmin':
@@ -298,7 +302,10 @@ class FileList(QTreeView):
                 target = list(set(target))  # Remove duplicate filenames. Row contains one index per column
                 self.clearSelection()
                 target_logical_tags = ["geo_location"]
-                self.copier = CopyLogicalTags(("tag", "Garmin:GPSPosition"), target, target_logical_tags, overwrite=False, await_start_signal=True)
+                source=("tag", "Garmin:GPSPosition")
+                source_for_log={"logical_tag":"Garmin:GPSPosition"}
+                operation = Log.getInstance('metadata_operations_log').createOperation('log_patch_geo_location_from_garmin',data={"source":source_for_log,"target":target,"target_logical_tags":target_logical_tags})
+                self.copier = CopyLogicalTags(source, target, target_logical_tags, operation_id=operation.id, overwrite=False, await_start_signal=True)
                 self.progress_bar = ProgressBarWidget(Texts.get('progress_bar_title_paste_metadata'), self.copier)  # Progress-bar will start worker
                 self.source = []
         elif action_id == 'paste_original_filename_from_filename':
@@ -311,7 +318,10 @@ class FileList(QTreeView):
                 target = list(set(target))  # Remove duplicate filenames. Row contains one index per column
                 self.clearSelection()
                 target_logical_tags = ["original_filename"]
-                self.copier = CopyLogicalTags(("file_info", "original_file_base_name"), target, target_logical_tags, await_start_signal=True)
+                source=("file_info", "original_file_base_name")
+                source_for_log={"file_info": "original_file_base_name"}
+                operation = Log.getInstance('metadata_operations_log').createOperation('log_paste_original_filename_from_filename',data={"source":source_for_log,"target":target,"target_logical_tags":target_logical_tags})
+                self.copier = CopyLogicalTags(source, target, target_logical_tags, operation_id=operation.id, await_start_signal=True)
                 self.progress_bar = ProgressBarWidget(Texts.get('progress_bar_title_paste_metadata'), self.copier)  # Progress-bar will start worker
                 self.source = []
         elif action_id == 'patch_original_filename_from_filename':
@@ -324,7 +334,10 @@ class FileList(QTreeView):
                 target = list(set(target))  # Remove duplicate filenames. Row contains one index per column
                 self.clearSelection()
                 target_logical_tags = ["original_filename"]
-                self.copier = CopyLogicalTags(("file_info", "original_file_base_name"), target, target_logical_tags, overwrite=False, await_start_signal=True)
+                source=("file_info", "original_file_base_name")
+                source_for_log={"file_info": "original_file_base_name"}
+                operation = Log.getInstance('metadata_operations_log').createOperation('log_patch_original_filename_from_filename',data={"source":source_for_log,"target":target,"target_logical_tags":target_logical_tags})
+                self.copier = CopyLogicalTags(source, target, target_logical_tags, operation_id=operation.id, overwrite=False, await_start_signal=True)
                 self.progress_bar = ProgressBarWidget(Texts.get('progress_bar_title_paste_metadata'), self.copier)  # Progress-bar will start worker
                 self.source = []
         elif action_id == 'paste_metadata':
@@ -340,8 +353,10 @@ class FileList(QTreeView):
                 for logical_tag in self.logical_tag_paste_actions:
                     if self.logical_tag_paste_actions[logical_tag].defaultWidget().isChecked():
                         target_logical_tags.append(logical_tag)
-
-                self.copier = CopyLogicalTags(("file_path_list", self.source),target, target_logical_tags, await_start_signal=True)
+                source=("file_path_list", self.source)
+                source_for_log={"file":self.source[0]}
+                operation = Log.getInstance('metadata_operations_log').createOperation('log_paste_metadata',data={"source":source_for_log,"target":target,"target_logical_tags":target_logical_tags})
+                self.copier = CopyLogicalTags(source,target, target_logical_tags, operation_id=operation.id, await_start_signal=True)
                 self.progress_bar = ProgressBarWidget(Texts.get('progress_bar_title_paste_metadata'), self.copier)  # Progress-bar will start worker
                 self.source = []
         elif action_id == 'paste_by_filename':
@@ -352,14 +367,14 @@ class FileList(QTreeView):
                 for index in self.selectedIndexes():
                     target.append(self.model.filePath(index))
                 target = list(set(target))  # Remove duplicate filenames. Row contains one index per column
-
                 target_logical_tags = []
                 for logical_tag in self.logical_tag_paste_actions:
                     if self.logical_tag_paste_actions[logical_tag].defaultWidget().isChecked():
                         target_logical_tags.append(logical_tag)
-
-                self.copier = CopyLogicalTags(("file_path_list",self.source), target, target_logical_tags, match_file_name=True,
-                                              await_start_signal=True)
+                source=("file_path_list",self.source)
+                source_for_log={"file_path_list": self.source}
+                operation = Log.getInstance('metadata_operations_log').createOperation('log_paste_by_filename',data={"source":source_for_log,"target":target,"target_logical_tags":target_logical_tags})
+                self.copier = CopyLogicalTags(source, target, target_logical_tags, operation_id=operation.id, match_file_name=True, await_start_signal=True)
                 self.progress_bar = ProgressBarWidget(Texts.get('progress_bar_title_paste_metadata'), self.copier)  # Progress-bar will start worker
                 self.source = []
 
@@ -376,8 +391,10 @@ class FileList(QTreeView):
                 for logical_tag in self.logical_tag_patch_actions:
                     if self.logical_tag_patch_actions[logical_tag].defaultWidget().isChecked():
                         target_logical_tags.append(logical_tag)
-                self.copier = CopyLogicalTags(("file_path_list",self.source), target, target_logical_tags, overwrite=False,
-                                              await_start_signal=True)
+                source=("file_path_list",self.source)
+                source_for_log={"file": self.source[0]}
+                operation = Log.getInstance('metadata_operations_log').createOperation('log_patch_metadata',data={"source":source_for_log,"target":target,"target_logical_tags":target_logical_tags})
+                self.copier = CopyLogicalTags(source, target, target_logical_tags, operation_id=operation.id, overwrite=False, await_start_signal=True)
                 self.progress_bar = ProgressBarWidget(Texts.get('progress_bar_title_paste_metadata'), self.copier)  # Progress-bar will start worker
                 self.source = []
         elif action_id == 'patch_by_filename':
@@ -393,9 +410,10 @@ class FileList(QTreeView):
                 for logical_tag in self.logical_tag_patch_actions:
                     if self.logical_tag_patch_actions[logical_tag].defaultWidget().isChecked():
                         target_logical_tags.append(logical_tag)
-
-                self.copier = CopyLogicalTags(("file_path_list",self.source), target, target_logical_tags, overwrite=False,
-                                              match_file_name=True, await_start_signal=True)
+                source=("file_path_list",self.source)
+                source_for_log={"file_path_list": self.source}
+                operation = Log.getInstance('metadata_operations_log').createOperation('log_patch_by_filename',data={"source":source_for_log,"target":target,"target_logical_tags":target_logical_tags})
+                self.copier = CopyLogicalTags(source, target, target_logical_tags, operation_id=operation.id, overwrite=False, match_file_name=True, await_start_signal=True)
                 self.progress_bar = ProgressBarWidget(Texts.get('progress_bar_title_paste_metadata'), self.copier)  # Progress-bar will start worker
                 self.source = []
 
@@ -415,8 +433,9 @@ class FileList(QTreeView):
                     if self.logical_tag_delete_actions[logical_tag].defaultWidget().isChecked():
                         target_logical_tags.append(logical_tag)
 
-                self.copier = CopyLogicalTags(("value",None), target, target_logical_tags, match_file_name=True,
-                                              await_start_signal=True)
+                source=("value",None)
+                operation = Log.getInstance('metadata_operations_log').createOperation('log_delete_metadata',data={"target":target,"target_logical_tags":target_logical_tags})
+                self.copier = CopyLogicalTags(source, target, target_logical_tags, operation_id=operation.id, match_file_name=True, await_start_signal=True)
                 self.progress_bar = ProgressBarWidget(Texts.get('progress_bar_title_paste_metadata'), self.copier)  # Progress-bar will start worker
                 self.source = []
         elif action_id == 'empty_clipboard':
@@ -438,8 +457,7 @@ class FileList(QTreeView):
 
                     # Rename all files in folders and subfolders
                     self.unselectAll()
-                    self.standardizer = StandardizeFilenames(target, prefix, num_pattern, suffix,
-                                                             await_start_signal=True)  # worker-instance
+                    self.standardizer = StandardizeFilenames(target, prefix, num_pattern, suffix,await_start_signal=True)  # worker-instance
                     self.progress_bar = ProgressBarWidget(Texts.get('progress_bar_title_standardize_filenames'),self.standardizer)  # Progress-bar will start worker
         elif action_id == 'fetch_originals':
             index = self.indexAt(self.position)  # Get index in File-list
@@ -459,7 +477,7 @@ class FileList(QTreeView):
             index = self.indexAt(self.position)  # Get index in File-list
             if index.isValid():
                 target = self.model.filePath(index)
-                self.preserver = PreserveOriginals(target)
+                self.preserver = PreserveOriginals(target, await_start_signal=True)
                 self.progress_bar = ProgressBarWidget(Texts.get('progress_bar_title_preserve_originals'), self.preserver)  # Progress-bar will start worker
 
         elif action_id == 'delete_unused_originals':

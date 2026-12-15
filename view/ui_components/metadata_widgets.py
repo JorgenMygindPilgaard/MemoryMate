@@ -7,6 +7,7 @@ from services.metadata_services.metadata import FileMetadata
 from view.ui_components.auto_complete_list import  AutoCompleteList
 from view.windows.map_location_selector import MapView, MapLocationSelector
 from controller.events.emitters.image_rotated_emitter import ImageRotatedEmitter
+from configuration.language import Texts
 import os
 
 
@@ -527,7 +528,7 @@ class TextSet(QWidget):
         self.logical_tag = logical_tag  # Widget should remember who it serves
         self.text_list = self.TextList()
         self.text_list.setFixedWidth(300)
-        self.text_input = self.TextInput('Tast navn')
+        self.text_input = self.TextInput(self)
         self.auto_complete_list = None
         self.return_pressed = False        # Prevent return-pressed to add two entries in list, if autocompleter active
         self.__initUI()
@@ -574,7 +575,7 @@ class TextSet(QWidget):
                 self.auto_complete_list.collectItems(tag_list)
             self.text_list.clear()
             for tag in tag_list:
-                self.text_list.addItem(tag)
+                self.text_list.addTag(tag)
             self.text_list.setFixedHeight(self.text_list.widgetHeight())  # Calculates needed height for the number of items
 
     def logicalTagValue(self):
@@ -620,6 +621,7 @@ class TextSet(QWidget):
             self.setSelectionMode(QAbstractItemView.SelectionMode.ExtendedSelection)
             self.setDragDropMode(QListWidget.DragDropMode.InternalMove)
 
+
         def keyPressEvent(self, event):
             super().keyPressEvent(event)
             if event.key() == Qt.Key.Key_Delete:
@@ -633,6 +635,7 @@ class TextSet(QWidget):
 
         def addTag(self,text):
             self.addItem(text)
+            self.item(self.count() - 1).setSizeHint(QSize(0, 20))
 
         def widgetHeight(self):
             item_height = self.sizeHintForRow(0)
@@ -644,7 +647,7 @@ class TextSet(QWidget):
         def __init__(self, text_set=None):
             super().__init__()
             self.text_set=text_set    #Remember who you are serving
-            self.setPlaceholderText('Tast navn')
+            self.setPlaceholderText(Texts.get('general_type_here'))
 
 class GeoLocation(MapView):
     def __init__(self, file_name, logical_tag):
@@ -817,7 +820,6 @@ class Rating(QWidget):
         self.icon_grey_star_outline = QIcon(os.path.join(Paths.get('resources'), 'grey_star_outline.png'))
         self.icon_yellow_star = QIcon(os.path.join(Paths.get('resources'), 'yellow_star.png'))
         self.icon_reset = QIcon(os.path.join(Paths.get('resources'), 'reset_icon.png'))
-
         #Get attributes of tag
         tag_attributes = Settings.get('logical_tags').get(self.logical_tag)
 
@@ -839,6 +841,7 @@ class Rating(QWidget):
 
         for i in range(5):
             star = QPushButton()
+            star.setFocusPolicy(Qt.FocusPolicy.NoFocus)  # Clicking must not steal focus
             star.setIcon(self.icon_grey_star_outline)  # Load a grey star icon
             star.setIconSize(QSize(star_size, star_size))
             star.clicked.connect(self.__onStarClick)
@@ -850,6 +853,7 @@ class Rating(QWidget):
 #        self.layout.addItem(spacer)  # Add a spacer to create space
 
         self.reset_button = QPushButton()
+        self.reset_button.setFocusPolicy(Qt.FocusPolicy.NoFocus)  # Same here
         self.reset_button.setIcon(self.icon_reset)  # Load a reset icon
         self.reset_button.setIconSize(QSize(button_size, button_size))
         self.reset_button.clicked.connect(self.__resetStars)

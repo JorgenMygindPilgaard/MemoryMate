@@ -104,7 +104,7 @@ celerybeat.pid
 
 # Environments
 .env
-.venv
+.venv_new
 env/
 venv/
 ENV/

@@ -13,6 +13,7 @@ class JsonQueueFile(QObject):
     def __init__(self, file_path):
         super().__init__()
         JsonQueueFile.instances[file_path] = self
+        self.queue_entries_deleted = False
         self.file_path = file_path
         self.queue_mutex = QMutex()
         self.queue = []             #Queue is empty list
@@ -56,7 +57,6 @@ class JsonQueueFile(QObject):
                 file.write(json.dumps(data).replace('\n','<newline>') + '\n')    # Append data in file instantly (prevent data-loss)
                 self.last_file_write_time = time.time()
 
-
     def dequeue(self):
         with QMutexLocker(self.queue_mutex):
             if self.queue_size > 0:
@@ -65,6 +65,30 @@ class JsonQueueFile(QObject):
                 data = None
             self._periodic_update_queue_file()
             return data
+
+    def deleteEntries(self, delete_criteria):
+        with QMutexLocker(self.queue_mutex):
+            if self.queue_size == 0:
+                return []
+            old_queue_size = len(self.queue[self.index:])
+
+            deleted_entries = []
+            remaining_entries = []
+            for index, entry in enumerate(self.queue):
+                if index >= self.index and all(
+                    key in entry and entry[key] == value
+                    for key, value in delete_criteria.items()
+                ):
+                    deleted_entries.append(entry)
+                else:
+                    remaining_entries.append(entry)
+            self.queue = remaining_entries
+            self.queue_size = len(self.queue[self.index:])
+            if not self.queue_size == old_queue_size:
+                self.queue_entries_deleted = True
+                self.queue_size_changed.emit(self.queue_size)
+                self._update_queue_file()  # Update file with changed queue immediately
+            return deleted_entries
 
     def dequeue_commit(self):
         with QMutexLocker(self.queue_mutex):
@@ -76,7 +100,7 @@ class JsonQueueFile(QObject):
         with QMutexLocker(self.queue_mutex):
             self._update_queue_file()
 
-    def change_queue(self, queue_changes=[]):   # queue_changes = [{'find': {<find_key1>: <find_key1_value>, <find_key2>: <find_key2_value>...}, 'change':{<change_key1>: <change_key1_value>, <change_key2>: <change_key2_value>...}}]
+    def changeQueue(self, queue_changes=[]):   # queue_changes = [{'find': {<find_key1>: <find_key1_value>, <find_key2>: <find_key2_value>...}, 'change':{<change_key1>: <change_key1_value>, <change_key2>: <change_key2_value>...}}]
         if queue_changes == []:
             return
         queue_changed = False
@@ -115,8 +139,9 @@ class JsonQueueFile(QObject):
         self._update_queue_file()
 
     def _update_queue_file(self):
-        if len(self.queue) == 0:  # Queue is already emptied. That means that file is also already empty
+        if len(self.queue) == 0 and not self.queue_entries_deleted:  # Queue is already emptied. That means that file is also already empty
             return
+        self.queue_entries_deleted = False
         self.queue = self.queue[self.index:]
         self.index = 0
         self.queue_size = len(self.queue)

@@ -6,6 +6,7 @@ from PyQt6.QtWidgets import QHBoxLayout, QLabel, QSizePolicy
 from configuration.paths import Paths
 
 from configuration.settings import Settings
+from services.queue_services.queue import Queue
 
 
 class QueueStatusMonitor(QHBoxLayout):
@@ -13,6 +14,8 @@ class QueueStatusMonitor(QHBoxLayout):
         super().__init__()
         self.queue = queue
         self.queue.queue_size_changed.connect(self.onQueueSizeChanged)
+        self.queue.queue_paused.connect(self.onQueuePaused)
+        self.queue.queue_resumed.connect(self.onQueueResummed)
         if queue is not None:
             self.queue_size = queue.size()
         else:
@@ -53,8 +56,8 @@ class QueueStatusMonitor(QHBoxLayout):
             self.movie.start()
 
         # Create an empty label to take up space
-        self.space_label = QLabel()
-        self.space_label.setSizePolicy(QSizePolicy.Policy.Expanding,QSizePolicy.Policy.Minimum)
+        self.space_label = QLabel('       ')
+#        self.space_label.setSizePolicy(QSizePolicy.Policy.Expanding,QSizePolicy.Policy.Minimum)
 
         # Create a horizontal layout and add the widgets
         self.addWidget(self.play_pause_label)
@@ -70,16 +73,20 @@ class QueueStatusMonitor(QHBoxLayout):
 
     def onPlayPausePress(self,event):
         if self.queue.queue_worker_paused:   # Toggle to playing if paused
-            self.play_pause_label.setPixmap(self.pause_pixmap)
-            if self.queue_size > 0:
-                self.gif_label.setMovie(self.movie)
-                self.movie.start()
             self.queue.resume()
         else:                                     # Toggle to paused if playing
-            self.play_pause_label.setPixmap(self.play_pixmap)
-            self.gif_label.clear()
-            self.movie.stop()
             self.queue.pause()
+
+    def onQueuePaused(self):
+        self.play_pause_label.setPixmap(self.play_pixmap)
+        self.gif_label.clear()
+        self.movie.stop()
+
+    def onQueueResummed(self):
+        self.play_pause_label.setPixmap(self.pause_pixmap)
+        if self.queue_size > 0:
+            self.gif_label.setMovie(self.movie)
+            self.movie.start()
 
     def onQueueSizeChanged(self, size):
         self.queue_size = size

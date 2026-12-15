@@ -9,13 +9,15 @@ from view.windows.settings_window import SettingsWindow
 
 
 class SettingsWheeel(QLabel):
-    def __init__(self):
-        super().__init__()
+    def __init__(self, parent=None):
+        super().__init__(parent)
         pixmap = QPixmap(os.path.join(Paths.get('resources'), 'settings.png')).scaled(20, 20)
         self.setPixmap(pixmap)
         self.mousePressEvent = self.onMousePress
         self.enterEvent = self.onEnter
         self.leaveEvent = self.onLeave
+        self.settings_window = None
+
     def onEnter(self,event):
         self.setCursor(Qt.CursorShape.PointingHandCursor)  # Change cursor to pointing hand when mouse enters
 
@@ -23,5 +25,8 @@ class SettingsWheeel(QLabel):
         self.setCursor(Qt.CursorShape.ArrowCursor)  # Change cursor back tor arrow
 
     def onMousePress(self,event):
-        self.settings_window = SettingsWindow()
+        if self.settings_window is None:
+            self.settings_window = SettingsWindow(self.window())
         self.settings_window.show()
+        self.settings_window.raise_()
+        self.settings_window.activateWindow()

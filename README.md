@@ -8,18 +8,12 @@ Greetings from passed times. I want to put greetings on "the back" of our digita
 
 ![The UI is kept simple...](docs/MemoryMateUI.jpg)
 ## Installation
-There are two ways to install the application:
-### 1. Installation package
 Running Install.exe will do all for you
-### 2. Distributable folder
-Extract files in Distributable.zip to a folder you created for the Memory Mate App.
-After that you can start the App by running the "Memory Mate.exe" in the App-folder you created.
-The benifit of the distributable folder is that it can be held on a USB and moved from computer to computer.
 
 Go to https://github.com/JorgenMygindPilgaard/MemoryMate/releases/latest and follow the instructions.
 
 ### Get Source-code
-You can use the souce-code from repsitory freely, suggest changes etc. The application is created using Python 3.11 and PyQt6. 
+You can use the souce-code from repsitory freely, suggest changes etc. The application is created using Python 3.15 and PyQt6. 
 
 ## How does it work
 The application wrappes the amazing [ExifTool by Phil Harvey. ](https://exiftool.org/)
@@ -65,7 +59,6 @@ Mark the files/folder/folders containing files for which you want to update orig
 ![PopupSaveOriginalFilename.jpg](docs/PopupSaveOriginalFilename.jpg)
 
 
-
 #### Preserve Originals
 If you have a folder with a mixture or raw-files and non-raw-files (usually jpg-files) from your camera, you can preserve all raw-files in a folder sub-called "Originals" easily. Right-click the folder and select "File Management-->Preserve Originals".
 After this action, all files will be represented in both the main folder which you right-clicked and the "Originals"-subfolder. The main-folder will hold the jpg-files preferable _but will still contain a copy of the raw-file in cases where the jpg-counterpart is missing_. Likewise the "Originals"-folder will contain the raw-files preferable _but will hold a copy of the jpg-file in cases where no raw-file counterpart exist._
@@ -75,6 +68,10 @@ After having transferred images from your camera to a folder, and preserved orig
 All files in the "Originals"-folder without a counterpart in the main-folder will be deleted.
 
 ![Menu for File Management](docs/originals_management.png)
+
+#### Rolling back accidental changes
+If you accidentally renamed files or changed some metadata, don't worry. You can see and roll back and forth your changes in the log-viewer. The log-viewer is available here:
+![log_viewer.jpg](docs/log_viewer.jpg)
 
 #### Integration to Adobe Lightroom Classic
 If you are using Lightroom Classic on the same computer as Memory Mate, you can have Memory Mate automatically update the filenames in you Lightroom catalouge, when you are using the "Standardize Filenames"-functionality in Memory Mate. By default the feature is switched off but is easily switched on in Memory Mate Settings (click the settings-wheel in top right corner). Just check the "Activate Integration"-checkbox, and enter path to your lightroom catalouge-file (.lrcat) in field below, and the integration will work.

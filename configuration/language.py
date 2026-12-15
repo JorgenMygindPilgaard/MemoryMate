@@ -18,6 +18,7 @@ class Texts:
     def _initialize():
         Texts.keys_texts = {
             "general_ok": {
+                "NO": "OK",
                 "DA": "OK",
                 "EN": "OK",
                 "FR": "OK",
@@ -28,6 +29,7 @@ class Texts:
                 "IT": "OK"
             },
             "general_cancel": {
+                "NO": "Avbryt",
                 "DA": "Annuller",
                 "EN": "Cancel",
                 "FR": "Annuler",
@@ -37,7 +39,107 @@ class Texts:
                 "SV": "Avbryt",
                 "IT": "Annulla"
             },
+            "general_date_time": {
+                "NO": "Dato/tid",
+                "DA": "Dato/tid",
+                "EN": "Date/time",
+                "FR": "Date/heure",
+                "ES": "Fecha/hora",
+                "DE": "Datum/Uhrzeit",
+                "FI": "Päivämäärä/aika",
+                "SV": "Datum/tid",
+                "IT": "Data/ora"
+            },
+            "general_type": {
+                "NO": "Type",
+                "DA": "Type",
+                "EN": "Type",
+                "FR": "Type",
+                "ES": "Tipo",
+                "DE": "Typ",
+                "FI": "Tyyppi",
+                "SV": "Typ",
+                "IT": "Tipo"
+            },
+            "general_details": {
+                "NO": "Detaljer",
+                "DA": "Detaljer",
+                "EN": "Details",
+                "FR": "Détails",
+                "ES": "Detalles",
+                "DE": "Details",
+                "FI": "Tiedot",
+                "SV": "Detaljer",
+                "IT": "Dettagli"
+            },
+            "general_status": {
+                "NO": "Status",
+                "DA": "Status",
+                "EN": "Status",
+                "FR": "Statut",
+                "ES": "Estado",
+                "DE": "Status",
+                "FI": "Tila",
+                "SV": "Status",
+                "IT": "Stato"
+            },
+            "general_type_here": {
+                "NO": "Skriv her",
+                "DA": "Skriv her",
+                "EN": "Type here",
+                "FR": "Saisissez ici",
+                "ES": "Escriba aquí",
+                "DE": "Hier eingeben",
+                "FI": "Kirjoita tähän",
+                "SV": "Skriv här",
+                "IT": "Scrivi qui"
+            },
+            "log_status_done": {
+                "NO": "Fullført",
+                "DA": "Udført",
+                "EN": "Done",
+                "FR": "Terminé",
+                "ES": "Hecho",
+                "DE": "Erledigt",
+                "FI": "Valmis",
+                "SV": "Klart",
+                "IT": "Completato"
+            },
+            "log_status_rolled_back": {
+                "NO": "Tilbakestilt",
+                "DA": "Rullet tilbage",
+                "EN": "Rolled back",
+                "FR": "Annulé",
+                "ES": "Revertido",
+                "DE": "Zurückgesetzt",
+                "FI": "Palautettu",
+                "SV": "Återställd",
+                "IT": "Annullato"
+            },
+            "general_undo": {
+                "NO": "Angre",
+                "DA": "Fortryd",
+                "EN": "Undo",
+                "FR": "Annuler",
+                "ES": "Deshacer",
+                "DE": "Rückgängig",
+                "FI": "Kumoa",
+                "SV": "Ångra",
+                "IT": "Annulla"
+            },
+            "general_redo": {
+                "NO": "Gjør om",
+                "DA": "Annuller fortryd",
+                "EN": "Redo",
+                "FR": "Rétablir",
+                "ES": "Rehacer",
+                "DE": "Wiederholen",
+                "FI": "Tee uudelleen",
+                "SV": "Gör om",
+                "IT": "Ripristina"
+            },
             "login_window_title": {
+                "NO": "Logg inn",
                 "DA": "Log ind",
                 "EN": "Login",
                 "FR": "Connexion",
@@ -48,6 +150,7 @@ class Texts:
                 "IT": "Accesso"
             },
             "login_window_user_label": {
+                "NO": "Bruker",
                 "DA": "Bruger",
                 "EN": "User",
                 "FR": "Utilisateur",
@@ -58,6 +161,7 @@ class Texts:
                 "IT": "Utente"
             },
             "login_window_password_label": {
+                "NO": "Passord",
                 "DA": "Adgangskode",
                 "EN": "Password",
                 "FR": "Mot de passe",
@@ -68,6 +172,7 @@ class Texts:
                 "IT": "Password"
             },
             "login_window_mfa_code_label": {
+                "NO": "MFA-kode",
                 "DA": "MFA-kode",
                 "EN": "MFA-code",
                 "FR": "Code MFA",
@@ -78,6 +183,7 @@ class Texts:
                 "IT": "Codice MFA"
             },
             "login_window_message_user_missing": {
+                "NO": "Skriv inn brukernavn",
                 "DA": "Indtast Bruger",
                 "EN": "Enter user",
                 "FR": "Saisir l’utilisateur",
@@ -88,6 +194,7 @@ class Texts:
                 "IT": "Inserisci utente"
             },
             "login_window_message_password_missing": {
+                "NO": "Skriv inn passord",
                 "DA": "Indtast adgangskode",
                 "EN": "Enter password",
                 "FR": "Saisir le mot de passe",
@@ -98,6 +205,7 @@ class Texts:
                 "IT": "Inserisci password"
             },
             "login_window_message_mfa_code_missing": {
+                "NO": "Skriv inn MFA-kode",
                 "DA": "Indtast MFA-kode",
                 "EN": "Enter MFA code",
                 "FR": "Saisir le code MFA",
@@ -108,6 +216,7 @@ class Texts:
                 "IT": "Inserisci codice MFA"
             },
             "login_window_message_user_or_password_wrong": {
+                "NO": "Brukernavn eller passord er feil. Prøv igjen",
                 "DA": "Bruger eller adgangskode er forkert. Prøv igen",
                 "EN": "User or password incorrect. Please try again",
                 "FR": "Nom d’utilisateur ou mot de passe incorrect. Veuillez réessayer",
@@ -118,6 +227,7 @@ class Texts:
                 "IT": "Nome utente o password errati. Riprova"
             },
             "login_window_message_too_many_attempts": {
+                "NO": "For mange forsøk. Prøv igjen om 30 minutter",
                 "DA": "For mange forsøg. Prøv igen om 30 minutter",
                 "EN": "Too many attempts. Try again in 30 minutes",
                 "FR": "Trop de tentatives. Réessayez dans 30 minutes",
@@ -128,6 +238,7 @@ class Texts:
                 "IT": "Troppi tentativi. Riprova tra 30 minuti"
             },
             "login_window_message_mfa_code_wrong": {
+                "NO": "MFA-koden er feil. Prøv igjen",
                 "DA": "Forkert MFA-kode. Prøv igen",
                 "EN": "MFA code is incorrect. Please try again",
                 "FR": "Le code MFA est incorrect. Veuillez réessayer",
@@ -139,6 +250,7 @@ class Texts:
             },
 
             "login_window_message_mfa_authentication_failed": {
+                "NO": "Flerfaktorautentisering (MFA) mislyktes",
                 "DA": "Multifaktor-godkendelse (MFA) mislykkedes",
                 "EN": "Multi-factor authentication (MFA) failed",
                 "FR": "Échec de l’authentification multifacteur (MFA)",
@@ -150,6 +262,7 @@ class Texts:
             },
 
             "login_window_message_connection_error": {
+                "NO": "Tilkoblingsfeil. Kontroller internettforbindelsen og prøv igjen",
                 "DA": "Forbindelsesfejl. Kontroller din internetforbindelse, og prøv igen",
                 "EN": "Connection error. Please check your internet connection and try again",
                 "FR": "Erreur de connexion. Veuillez vérifier votre connexion Internet et réessayer",
@@ -160,6 +273,7 @@ class Texts:
                 "IT": "Errore di connessione. Controlla la tua connessione Internet e riprova"
             },
             "garmin_login_window_title": {
+                "NO": "Garmin-pålogging",
                 "DA": "Garmin-login",
                 "EN": "Garmin Login",
                 "FR": "Connexion Garmin",
@@ -170,6 +284,7 @@ class Texts:
                 "IT": "Accesso Garmin"
             },
             "garmin_status_monitor_tool_tip_running": {
+                "NO": "Logget inn som {user}. \nSynkroniserer nå. \nHøyreklikk for alternativer",
                 "DA": "Logget ind som {user}. \nSynkroniserer i øjeblikket. \nHøjreklik for valgmuligheder",
                 "EN": "Logged in as {user}. \nCurrently synchronizing. \nRight-click for options",
                 "FR": "Connecté en tant que {user}. \nSynchronisation en cours. \nCliquez avec le bouton droit pour les options",
@@ -180,6 +295,7 @@ class Texts:
                 "IT": "Accesso effettuato come {user}. \nSincronizzazione in corso. \nFai clic con il tasto destro per le opzioni"
             },
             "garmin_status_monitor_tool_tip_done": {
+                "NO": "Logget inn som {user}. \nSynkronisering fullført. \nHøyreklikk for alternativer",
                 "DA": "Logget ind som {user}. \nSynkronisering fuldført. \nHøjreklik for valgmuligheder",
                 "EN": "Logged in as {user}. \nSynchronization done. \nRight-click for options",
                 "FR": "Connecté en tant que {user}. \nSynchronisation terminée. \nCliquez avec le bouton droit pour les options",
@@ -190,6 +306,7 @@ class Texts:
                 "IT": "Accesso effettuato come {user}. \nSincronizzazione completata. \nFai clic con il tasto destro per le opzioni"
             },
             "garmin_status_monitor_tool_tip_not_logged_in": {
+                "NO": "Ikke logget inn. \nHøyreklikk for alternativer",
                 "DA": "Ikke logget ind. \nHøjreklik for valgmuligheder",
                 "EN": "Not logged in. \nRight-click for options",
                 "FR": "Non connecté. \nCliquez avec le bouton droit pour les options",
@@ -200,6 +317,7 @@ class Texts:
                 "IT": "Non connesso. \nFai clic con il tasto destro per le opzioni"
             },
             "garmin_status_monitor_tool_tip_no_internet": {
+                "NO": "Ingen internettforbindelse. Kontroller tilkoblingen. \nHøyreklikk for alternativer",
                 "DA": "Ingen internetforbindelse. Kontroller din forbindelse. \nHøjreklik for valgmuligheder",
                 "EN": "No internet. Check your connection. \nRight-click for options",
                 "FR": "Pas d’internet. Vérifiez votre connexion. \nCliquez avec le bouton droit pour les options",
@@ -210,6 +328,7 @@ class Texts:
                 "IT": "Nessuna connessione a Internet. Controlla la tua connessione. \nFai clic con il tasto destro per le opzioni"
             },
             "file_preview_incorrect_type": {
+                "NO": "Filen ser ikke ut til å være et bilde. Innholdet tyder på at det er en <file_type>-fil.",
                 "DA": "Det ser ud til, at filen ikke er et billede. Indholdet tyder på, at det er en <file_type>-fil",
                 "EN": "The file does not appear to be an image. Its contents suggest that it is a <file_type> file.",
                 "FR": "Le fichier ne semble pas être une image. Son contenu indique qu’il s’agit d’un fichier <file_type>.",
@@ -220,6 +339,7 @@ class Texts:
                 "IT": "Il file non sembra essere un'immagine. Il contenuto indica che si tratta di un file <file_type>."
             },
             "file_preview_file_corrupted": {
+                "NO": "Beklager. Memory Mate kan ikke åpne filen fordi formatet ikke støttes, eller filen er skadet",
                 "DA": "Beklager. Memory Mate kan ikke åbne filen da filformatet ikke understøttes, eller filen er beskadiget",
                 "EN": "Sorry. Memory Mate can't open the file because the format is unsupported, or the file is corrupted",
                 "FR": "Désolé. Memory Mate ne peut pas ouvrir le fichier car le format n'est pas pris en charge ou le fichier est endommagé",
@@ -230,6 +350,7 @@ class Texts:
                 "IT": "Spiacenti. Memory Mate non può aprire il file perché il formato non è supportato o il file è danneggiato"
             },
             "tag_label_rating": {
+                "NO": "Vurdering",
                 "DA": "Bedømmelse",
                 "EN": "Rating",
                 "FR": "Évaluation",
@@ -240,6 +361,7 @@ class Texts:
                 "IT": "Valutazione"
             },
             "tag_label_title": {
+                "NO": "Tittel",
                 "DA": "Titel",
                 "EN": "Title",
                 "FR": "Titre",
@@ -250,6 +372,7 @@ class Texts:
                 "IT": "Titolo"
             },
             "tag_label_date": {
+                "NO": "Dato/tid",
                 "DA": "Dato/tid",
                 "EN": "Date/time",
                 "FR": "Date/heure",
@@ -260,6 +383,7 @@ class Texts:
                 "IT": "Data/ora"
             },
             "tag_label_date.local_date_time": {
+                "NO": "Lokal dato/tid",
                 "DA": "Lokal dato/tid",
                 "EN": "Local date/time",
                 "FR": "Date/heure locale",
@@ -270,6 +394,7 @@ class Texts:
                 "IT": "Data/ora locale"
             },
             "tag_label_date.utc_offset": {
+                "NO": "UTC-forskyvning for dato/tid",
                 "DA": "Dato/tid utc-offset",
                 "EN": "Date/time UTC offset",
                 "FR": "Décalage UTC date/heure",
@@ -280,6 +405,7 @@ class Texts:
                 "IT": "Offset UTC data/ora"
             },
             "tag_label_date.latest_change": {
+                "NO": "Siste endring av dato/tid",
                 "DA": "Seneste dato/tid ændring",
                 "EN": "Latest date/time change",
                 "FR": "Dernier changement de date/heure",
@@ -290,6 +416,7 @@ class Texts:
                 "IT": "Ultima modifica data/ora"
             },
             "tag_label_description_only": {
+                "NO": "Beskrivelse",
                 "DA": "Beskrivelse",
                 "EN": "Description",
                 "FR": "Description",
@@ -300,6 +427,7 @@ class Texts:
                 "IT": "Descrizione"
             },
             "tag_label_persons": {
+                "NO": "Personer",
                 "DA": "Personer",
                 "EN": "People",
                 "FR": "Personnes",
@@ -310,6 +438,7 @@ class Texts:
                 "IT": "Persone"
             },
             "tag_label_photographer": {
+                "NO": "Fotograf",
                 "DA": "Fotograf",
                 "EN": "Photographer",
                 "FR": "Photographe",
@@ -320,6 +449,7 @@ class Texts:
                 "IT": "Fotografo"
             },
             "tag_label_source": {
+                "NO": "Kilde",
                 "DA": "Oprindelse",
                 "EN": "Source",
                 "FR": "Source",
@@ -330,6 +460,7 @@ class Texts:
                 "IT": "Fonte"
             },
             "tag_label_original_filename": {
+                "NO": "Opprinnelig filnavn",
                 "DA": "Oprindeligt filnavn",
                 "EN": "Original Filename",
                 "FR": "Nom de fichier original",
@@ -340,6 +471,7 @@ class Texts:
                 "IT": "Nome file originale"
             },
             "tag_label_geo_location": {
+                "NO": "Geografisk plassering",
                 "DA": "Geo-lokation",
                 "EN": "Geo-location",
                 "FR": "Géolocalisation",
@@ -350,6 +482,7 @@ class Texts:
                 "IT": "Posizione geografica"
             },
             "tag_label_description": {
+                "NO": "Fullstendig beskrivelse",
                 "DA": "Fuld beskrivelse",
                 "EN": "Full Description",
                 "FR": "Description complète",
@@ -360,6 +493,7 @@ class Texts:
                 "IT": "Descrizione completa"
             },
             "file_menu_file_management": {
+                "NO": "Filbehandling",
                 "DA": "Fil styring",
                 "EN": "File Management",
                 "FR": "Gestion des fichiers",
@@ -370,6 +504,7 @@ class Texts:
                 "IT": "Gestione file"
             },
             "file_menu_consolidate": {
+                "NO": "Konsolider metadata",
                 "DA": "Konsolider metadata",
                 "EN": "Consolidate Metadata",
                 "FR": "Consolider les métadonnées",
@@ -380,6 +515,7 @@ class Texts:
                 "IT": "Consolida metadati"
             },
             "file_menu_copy": {
+                "NO": "Kopier metadata",
                 "DA": "Kopier metadata",
                 "EN": "Copy Metadata",
                 "FR": "Copier les métadonnées",
@@ -390,6 +526,7 @@ class Texts:
                 "IT": "Copia metadati"
             },
             "file_menu_paste": {
+                "NO": "Lim inn..",
                 "DA": "Indsæt..",
                 "EN": "Paste..",
                 "FR": "Coller..",
@@ -400,6 +537,7 @@ class Texts:
                 "IT": "Incolla.."
             },
             "file_menu_patch": {
+                "NO": "Fyll ut manglende..",
                 "DA": "Udfyld manglende..",
                 "EN": "Fill missing..",
                 "FR": "Remplir les éléments manquants..",
@@ -410,6 +548,7 @@ class Texts:
                 "IT": "Compila i mancanti.."
             },
             "file_menu_delete": {
+                "NO": "Slett..",
                 "DA": "Slet..",
                 "EN": "Delete..",
                 "FR": "Supprimer..",
@@ -420,6 +559,7 @@ class Texts:
                 "IT": "Elimina.."
             },
             "file_menu_empty_clipboard": {
+                "NO": "Tøm utklippstavlen",
                 "DA": "Tøm udklipsholder",
                 "EN": "Empty Clipboard",
                 "FR": "Vider le presse-papiers",
@@ -430,6 +570,7 @@ class Texts:
                 "IT": "Svuota gli appunti"
             },
             "file_menu_paste_metadata": {
+                "NO": "Lim inn",
                 "DA": "Indsæt",
                 "EN": "Paste",
                 "FR": "Coller",
@@ -440,6 +581,7 @@ class Texts:
                 "IT": "Incolla"
             },
             "file_menu_patch_metadata": {
+                "NO": "Fyll ut",
                 "DA": "Udfyld",
                 "EN": "Fill",
                 "FR": "Remplir",
@@ -450,6 +592,7 @@ class Texts:
                 "IT": "Compila"
             },
             "file_menu_delete_metadata": {
+                "NO": "Slett",
                 "DA": "Slet",
                 "EN": "Delete",
                 "FR": "Supprimer",
@@ -460,6 +603,7 @@ class Texts:
                 "IT": "Elimina"
             },
             "file_menu_paste_geo_location_from_garmin": {
+                "NO": "Geografisk plassering fra Garmin",
                 "DA": "Geo-lokation fra Garmin",
                 "EN": "Geo-location from Garmin",
                 "FR": "Géo-localisation depuis Garmin",
@@ -470,6 +614,7 @@ class Texts:
                 "IT": "Geolocalizzazione da Garmin"
             },
             "file_menu_patch_geo_location_from_garmin": {
+                "NO": "Geografisk plassering fra Garmin",
                 "DA": "Geo-lokation fra Garmin",
                 "EN": "Geo-location from Garmin",
                 "FR": "Géo-localisation depuis Garmin",
@@ -480,6 +625,7 @@ class Texts:
                 "IT": "Geolocalizzazione da Garmin"
             },
             "file_menu_paste_original_filename_from_filename": {
+                "NO": "Opprinnelig filnavn fra filnavn",
                 "DA": "Oprindeligt filnavn fra filnavn",
                 "EN": "Original Filename from Filename",
                 "FR": "Nom de fichier original depuis le nom de fichier",
@@ -490,6 +636,7 @@ class Texts:
                 "IT": "Nome file originale dal nome file"
             },
             "file_menu_patch_original_filename_from_filename": {
+                "NO": "Opprinnelig filnavn fra filnavn",
                 "DA": "Oprindeligt filnavn fra filnavn",
                 "EN": "Original Filename from Filename",
                 "FR": "Nom de fichier original depuis le nom de fichier",
@@ -500,6 +647,7 @@ class Texts:
                 "IT": "Nome file originale dal nome file"
             },
             "file_menu_standardize": {
+                "NO": "Standardiser filnavn",
                 "DA": "Standardiser filnavne",
                 "EN": "Standardize Filenames",
                 "FR": "Standardiser les noms de fichiers",
@@ -510,6 +658,7 @@ class Texts:
                 "IT": "Standardizza i nomi dei file"
             },
             "file_menu_preserve_originals": {
+                "NO": "Behold originaler",
                 "DA": "Gem originaler",
                 "EN": "Preserve Originals",
                 "FR": "Préserver les originaux",
@@ -520,6 +669,7 @@ class Texts:
                 "IT": "Conserva gli originali"
             },
             "file_menu_delete_unused_originals": {
+                "NO": "Slett ubrukte originaler",
                 "DA": "Slet ubrugte originaler",
                 "EN": "Delete unused Originals",
                 "FR": "Supprimer les originaux inutilisés",
@@ -530,6 +680,7 @@ class Texts:
                 "IT": "Elimina gli originali inutilizzati"
             },
             "file_menu_paste_by_filename": {
+                "NO": "Lim inn metadata etter filnavn",
                 "DA": "Indsæt metadata efter filnavn",
                 "EN": "Paste Metadata by Filename",
                 "FR": "Coller les métadonnées par nom de fichier",
@@ -540,6 +691,7 @@ class Texts:
                 "IT": "Incolla i metadati per nome file"
             },
             "file_menu_patch_by_filename": {
+                "NO": "Fyll ut metadata etter filnavn",
                 "DA": "Udfyld metadata efter filnavn",
                 "EN": "Patch Metadata by Filename",
                 "FR": "Corriger les métadonnées par nom de fichier",
@@ -550,6 +702,7 @@ class Texts:
                 "IT": "Correggi i metadati per nome file"
             },
             "file_menu_chose_tags_to_paste": {
+                "NO": "Velg hva du vil overføre:",
                 "DA": "Vælg hvad du vil overføre:",
                 "EN": "Choose what to transfer:",
                 "FR": "Choisissez quoi transférer :",
@@ -560,6 +713,7 @@ class Texts:
                 "IT": "Scegli cosa trasferire:"
             },
             "file_menu_chose_tags_to_patch": {
+                "NO": "Velg hva du vil overføre:",
                 "DA": "Vælg hvad du vil overføre:",
                 "EN": "Choose what to transfer:",
                 "FR": "Choisissez quoi transférer :",
@@ -570,6 +724,7 @@ class Texts:
                 "IT": "Scegli cosa trasferire:"
             },
             "file_menu_chose_tags_to_delete": {
+                "NO": "Velg hva du vil slette:",
                 "DA": "Vælg hvad du vil slette:",
                 "EN": "Choose what to delete:",
                 "FR": "Choisissez ce que vous souhaitez supprimer :",
@@ -580,6 +735,7 @@ class Texts:
                 "IT": "Scegli cosa eliminare:"
             },
             "file_menu_fetch_originals": {
+                "NO": "Hent originaler",
                 "DA": "Hent originaler",
                 "EN": "Fetch Originals",
                 "FR": "Récupérer les originaux",
@@ -590,6 +746,7 @@ class Texts:
                 "IT": "Recupera gli originali"
             },
             "fetch_originals_dialog_label": {
+                "NO": "Velg mappe",
                 "DA": "Vælg mappe",
                 "EN": "Select Folder",
                 "FR": "Sélectionner un dossier",
@@ -600,6 +757,7 @@ class Texts:
                 "IT": "Seleziona cartella"
             },
             "fetch_originals_dialog_placeholder_text": {
+                "NO": "Klikk for å velge mappe",
                 "DA": "Klik for at vælge mappe",
                 "EN": "Click to Select Folder",
                 "FR": "Cliquez pour sélectionner un dossier",
@@ -610,6 +768,7 @@ class Texts:
                 "IT": "Clicca per selezionare la cartella"
             },
             "fetch_originals_dialog_selector_title": {
+                "NO": "Velg hvor du vil hente originalene fra",
                 "DA": "Vælg hvor du vil hente originaler fra",
                 "EN": "Choose from where you want to fetch Originals",
                 "FR": "Choisissez d'où récupérer les originaux",
@@ -620,6 +779,7 @@ class Texts:
                 "IT": "Scegli da dove vuoi recuperare gli originali"
             },
             "progress_bar_title_consolidate_metadata": {
+                "NO": "Konsoliderer metadata",
                 "DA": "Konsoliderer metadata",
                 "EN": "Consolidating Metadata",
                 "FR": "Consolidation des métadonnées",
@@ -630,6 +790,7 @@ class Texts:
                 "IT": "Consolidamento dei metadati"
             },
             "progress_bar_title_standardize_filenames": {
+                "NO": "Standardiserer filnavn",
                 "DA": "Standardiserer filnavne",
                 "EN": "Standardizing Filenames",
                 "FR": "Standardisation des noms de fichiers",
@@ -640,6 +801,7 @@ class Texts:
                 "IT": "Standardizzazione dei nomi dei file"
             },
             "progress_bar_title_paste_metadata": {
+                "NO": "Limer inn metadata",
                 "DA": "Indsætter metadata",
                 "EN": "Pasting Metadata",
                 "FR": "Collage des métadonnées",
@@ -650,6 +812,7 @@ class Texts:
                 "IT": "Incollando i metadati"
             },
             "progress_bar_title_preserve_originals": {
+                "NO": "Beholder originaler",
                 "DA": "Gemmer originaler",
                 "EN": "Preserving Originals",
                 "FR": "Préservation des originaux",
@@ -660,6 +823,7 @@ class Texts:
                 "IT": "Conservando gli originali"
             },
             "progress_bar_title_delete_unused_originals": {
+                "NO": "Sletter ubrukte originaler",
                 "DA": "Sletter ubrugte originaler",
                 "EN": "Deleting unused Originals",
                 "FR": "Suppression des originaux inutilisés",
@@ -670,6 +834,7 @@ class Texts:
                 "IT": "Eliminazione degli originali inutilizzati"
             },
             "progress_bar_title_fetch_originals": {
+                "NO": "Henter originaler",
                 "DA": "Henter originaler",
                 "EN": "Fetching Originals",
                 "FR": "Récupération des originaux",
@@ -679,17 +844,261 @@ class Texts:
                 "SV": "Hämtar original",
                 "IT": "Recupero degli originali"
             },
-            "originals_folder_name": {
-                "DA": "Originaler",
-                "EN": "Originals",
-                "FR": "Originaux",
-                "ES": "Originales",
-                "DE": "Originale",
-                "FI": "Alkuperäiset",
-                "SV": "Original",
-                "IT": "Originali"
+            "metadata_operations_log_description": {
+                "NO": "Nylige metadataoppdateringer",
+                "DA": "Seneste metadataopdateringer",
+                "EN": "Recent Metadata Updates",
+                "FR": "Mises à jour récentes des métadonnées",
+                "ES": "Actualizaciones recientes de metadatos",
+                "DE": "Letzte Metadatenaktualisierungen",
+                "FI": "Viimeisimmät metatietopäivitykset",
+                "SV": "Senaste metadatauppdateringar",
+                "IT": "Aggiornamenti recenti dei metadati"
+            },
+            "log_paste_metadata": {
+                "NO": "Lim inn metadata",
+                "DA": "Indsæt metadata",
+                "EN": "Paste Metadata",
+                "FR": "Coller les métadonnées",
+                "ES": "Pegar metadatos",
+                "DE": "Metadaten einfügen",
+                "FI": "Liitä metatiedot",
+                "SV": "Klistra in metadata",
+                "IT": "Incolla metadati"
+            },
+            "log_patch_metadata": {
+                "NO": "Fyll ut manglende metadata",
+                "DA": "Udfyld manglende metadata",
+                "EN": "Fill missing Metadata",
+                "FR": "Compléter les métadonnées manquantes",
+                "ES": "Completar los metadatos que faltan",
+                "DE": "Fehlende Metadaten ergänzen",
+                "FI": "Täydennä puuttuvat metatiedot",
+                "SV": "Komplettera saknade metadata",
+                "IT": "Completare i metadati mancanti"
+            },
+            "log_delete_metadata": {
+                "NO": "Slett metadata",
+                "DA": "Slet metadata",
+                "EN": "Delete Metadata",
+                "FR": "Supprimer les métadonnées",
+                "ES": "Eliminar metadatos",
+                "DE": "Metadaten löschen",
+                "FI": "Poista metatiedot",
+                "SV": "Ta bort metadata",
+                "IT": "Elimina metadati"
+            },
+            "log_paste_geo_location_from_garmin": {
+                "NO": "Lim inn geografisk plassering fra Garmin",
+                "DA": "Indsæt Geo-lokation fra Garmin",
+                "EN": "Paste Geo-location from Garmin",
+                "FR": "Coller la géolocalisation depuis Garmin",
+                "ES": "Pegar la geolocalización desde Garmin",
+                "DE": "Geolokalisierung von Garmin einfügen",
+                "FI": "Liitä geosijainti Garminista",
+                "SV": "Klistra in geolokalisering från Garmin",
+                "IT": "Incolla la geolocalizzazione da Garmin"
+            },
+            "log_patch_geo_location_from_garmin": {
+                "NO": "Fyll ut manglende geografisk plassering fra Garmin",
+                "DA": "Udfyld manglende Geo-lokation fra Garmin",
+                "EN": "Fill missing Geo-location from Garmin",
+                "FR": "Compléter la géolocalisation manquante depuis Garmin",
+                "ES": "Completar la geolocalización que falta desde Garmin",
+                "DE": "Fehlende Geolokalisierung von Garmin ergänzen",
+                "FI": "Täydennä puuttuva geosijainti Garminista",
+                "SV": "Komplettera saknad geolokalisering från Garmin",
+                "IT": "Completare la geolocalizzazione mancante da Garmin"
+            },
+            "log_paste_original_filename_from_filename": {
+                "NO": "Lim inn opprinnelig filnavn fra filnavn",
+                "DA": "Indsæt oprindeligt filnavn fra filnavn",
+                "EN": "Paste Original Filename from Filename",
+                "FR": "Copier le nom de fichier d’origine depuis le nom de fichier",
+                "ES": "Copiar el nombre de archivo original desde el nombre de archivo",
+                "DE": "Ursprünglichen Dateinamen aus dem Dateinamen übernehmen",
+                "FI": "Kopioi alkuperäinen tiedostonimi tiedostonimestä",
+                "SV": "Kopiera ursprungligt filnamn från filnamnet",
+                "IT": "Copia il nome file originale dal nome del file"
+            },
+            "log_patch_original_filename_from_filename": {
+                "NO": "Fyll ut manglende opprinnelig filnavn fra filnavn",
+                "DA": "Udfyld manglende oprindeligt filnavn fra filnavn",
+                "EN": "Fill missing Original Filename from Filename",
+                "FR": "Compléter le nom de fichier d’origine manquant depuis le nom de fichier",
+                "ES": "Completar el nombre de archivo original que falta desde el nombre de archivo",
+                "DE": "Fehlenden ursprünglichen Dateinamen aus dem Dateinamen ergänzen",
+                "FI": "Täydennä puuttuva alkuperäinen tiedostonimi tiedostonimestä",
+                "SV": "Komplettera saknat ursprungligt filnamn från filnamnet",
+                "IT": "Completare il nome file originale mancante dal nome del file"
+            },
+            "log_paste_by_filename": {
+                "NO": "Lim inn metadata etter filnavn",
+                "DA": "Indsæt metadata efter filnavn",
+                "EN": "Paste Metadata by Filename",
+                "FR": "Coller les métadonnées par nom de fichier",
+                "ES": "Pegar metadatos por nombre de archivo",
+                "DE": "Metadaten nach Dateiname einfügen",
+                "FI": "Liitä metatiedot tiedostonimen perusteella",
+                "SV": "Klistra in metadata efter filnamn",
+                "IT": "Incolla i metadati per nome file"
+            },
+            "log_patch_by_filename": {
+                "NO": "Fyll ut metadata etter filnavn",
+                "DA": "Udfyld metadata efter filnavn",
+                "EN": "Patch Metadata by Filename",
+                "FR": "Corriger les métadonnées par nom de fichier",
+                "ES": "Parchear metadatos por nombre de archivo",
+                "DE": "Metadaten nach Dateiname korrigieren",
+                "FI": "Paikkaa metatiedot tiedostonimen perusteella",
+                "SV": "Korrigera metadata efter filnamn",
+                "IT": "Correggi i metadati per nome file"
+            },
+            "log_set_metadata": {
+                "NO": "Oppdater metadata",
+                "DA": "Opdater metadata",
+                "EN": "Update Metadata",
+                "FR": "Mettre à jour les métadonnées",
+                "ES": "Actualizar metadatos",
+                "DE": "Metadaten aktualisieren",
+                "FI": "Päivitä metatiedot",
+                "SV": "Uppdatera metadata",
+                "IT": "Aggiorna metadati"
+            },
+            "log_standardize_filenames": {
+                "NO": "Standardiser filnavn",
+                "DA": "Standardiser filnavne",
+                "EN": "Standardize Filenames",
+                "FR": "Standardiser les noms de fichiers",
+                "ES": "Estandarizar nombres de archivos",
+                "DE": "Dateinamen standardisieren",
+                "FI": "Vakioi tiedostonimet",
+                "SV": "Standardisera filnamn",
+                "IT": "Standardizza i nomi dei file"
+            },
+            "log_data_target": {
+                "NO": "Mål",
+                "DA": "Mål",
+                "EN": "Target",
+                "FR": "Cible",
+                "ES": "Destino",
+                "DE": "Ziel",
+                "FI": "Kohde",
+                "SV": "Mål",
+                "IT": "Destinazione"
+            },
+            "log_data_source": {
+                "NO": "Kilde",
+                "DA": "Kilde",
+                "EN": "Source",
+                "FR": "Source",
+                "ES": "Origen",
+                "DE": "Quelle",
+                "FI": "Lähde",
+                "SV": "Källa",
+                "IT": "Origine"
+            },
+            "log_data_changes": {
+                "NO": "Endringer",
+                "DA": "Ændringer",
+                "EN": "Changes",
+                "FR": "Modifications",
+                "ES": "Cambios",
+                "DE": "Änderungen",
+                "FI": "Muutokset",
+                "SV": "Ändringar",
+                "IT": "Modifiche"
+            },
+            "log_data_files": {
+                "NO": "Filer",
+                "DA": "Filer",
+                "EN": "Files",
+                "FR": "Fichiers",
+                "ES": "Archivos",
+                "DE": "Dateien",
+                "FI": "Tiedostot",
+                "SV": "Filer",
+                "IT": "File"
+            },
+            "log_data_file": {
+                "NO": "Fil",
+                "DA": "Fil",
+                "EN": "File",
+                "FR": "Fichier",
+                "ES": "Archivo",
+                "DE": "Datei",
+                "FI": "Tiedosto",
+                "SV": "Fil",
+                "IT": "File"
+            },
+            "log_data_new_name": {
+                "NO": "Nytt navn",
+                "DA": "Nyt navn",
+                "EN": "New Name",
+                "FR": "Nouveau nom",
+                "ES": "Nuevo nombre",
+                "DE": "Neuer Name",
+                "FI": "Uusi nimi",
+                "SV": "Nytt namn",
+                "IT": "Nuovo nome"
+            },
+            "log_data_old_name": {
+                "NO": "Gammelt navn",
+                "DA": "Gammelt navn",
+                "EN": "Old Name",
+                "FR": "Ancien nom",
+                "ES": "Nombre anterior",
+                "DE": "Alter Name",
+                "FI": "Vanha nimi",
+                "SV": "Gammalt namn",
+                "IT": "Vecchio nome"
+            },
+            "log_data_new_value": {
+                "NO": "Ny verdi",
+                "DA": "Ny værdi",
+                "EN": "New Value",
+                "FR": "Nouvelle valeur",
+                "ES": "Nuevo valor",
+                "DE": "Neuer Wert",
+                "FI": "Uusi arvo",
+                "SV": "Nytt värde",
+                "IT": "Nuovo valore"
+            },
+            "log_data_old_value": {
+                "NO": "Gammel verdi",
+                "DA": "Gammel værdi",
+                "EN": "Old Value",
+                "FR": "Ancienne valeur",
+                "ES": "Valor anterior",
+                "DE": "Alter Wert",
+                "FI": "Vanha arvo",
+                "SV": "Gammalt värde",
+                "IT": "Vecchio valore"
+            },
+            "log_data_target_logical_tag_values": {
+                "NO": "Taggverdier",
+                "DA": "Tag værdier",
+                "EN": "Tag Values",
+                "FR": "Valeurs des balises",
+                "ES": "Valores de etiquetas",
+                "DE": "Tag-Werte",
+                "FI": "Tunnistearvot",
+                "SV": "Taggvärden",
+                "IT": "Valori dei tag"
+            },
+            "log_data_target_logical_tags": {
+                "NO": "Måltagger",
+                "DA": "Mål-tags",
+                "EN": "Target Tags",
+                "FR": "Balises cibles",
+                "ES": "Etiquetas de destino",
+                "DE": "Ziel-Tags",
+                "FI": "Kohdetunnisteet",
+                "SV": "Måltaggar",
+                "IT": "Tag di destinazione"
             },
             "settings_window_title": {
+                "NO": "Innstillinger",
                 "DA": "Indstillinger",
                 "EN": "Settings",
                 "FR": "Paramètres",
@@ -700,6 +1109,7 @@ class Texts:
                 "IT": "Impostazioni"
             },
             "settings_general_tab_title": {
+                "NO": "Generelt",
                 "DA": "Generelt",
                 "EN": "General",
                 "FR": "Général",
@@ -710,6 +1120,7 @@ class Texts:
                 "IT": "Generale"
             },
             "settings_labels_application_language": {
+                "NO": "Språk",
                 "DA": "Sprog",
                 "EN": "Language",
                 "FR": "Langue",
@@ -720,6 +1131,7 @@ class Texts:
                 "IT": "Lingua"
             },
             "settings_labels_ui_mode": {
+                "NO": "Programmodus",
                 "DA": "Applikations-udseende",
                 "EN": "Application-mode",
                 "FR": "Mode d'application",
@@ -730,6 +1142,7 @@ class Texts:
                 "IT": "Modalità applicazione"
             },
             "settings_ui_mode.LIGHT": {
+                "NO": "Lyst tema",
                 "DA": "Lyst tema",
                 "EN": "Light Theme",
                 "FR": "Thème clair",
@@ -740,6 +1153,7 @@ class Texts:
                 "IT": "Tema chiaro"
             },
             "settings_ui_mode.DARK": {
+                "NO": "Mørkt tema",
                 "DA": "Mørkt tema",
                 "EN": "Dark Theme",
                 "FR": "Thème sombre",
@@ -750,6 +1164,7 @@ class Texts:
                 "IT": "Tema scuro"
             },
             "settings_consolidate_tab_title": {
+                "NO": "Konsolidering",
                 "DA": "Konsolidering",
                 "EN": "Consolidation",
                 "FR": "Consolidation",
@@ -760,6 +1175,7 @@ class Texts:
                 "IT": "Consolidamento"
             },
             "settings_labels_auto_consolidate_active": {
+                "NO": "Automatisk konsolidering av metadata i valgte mapper",
                 "DA": "Automatisk konsolidering af metadata i valgte mapper",
                 "EN": "Automatic consolidation of metadata in selected folders",
                 "FR": "Consolidation automatique des métadonnées dans les dossiers sélectionnés",
@@ -770,6 +1186,7 @@ class Texts:
                 "IT": "Consolidamento automatico dei metadati nelle cartelle selezionate"
             },
             "settings_auto_consolidate_explanation": {
+                "NO": "Første gang Memory Mate skriver metadata til en fil, konsolideres metadataene\nslik at all informasjon plasseres i de riktige metadatakodene.\nDu kan la Memory Mate automatisk konsolidere metadata for bilder i mapper\nmed en gang du velger mappen i Memory Mates filnavigator (venstre del av vinduet).\nMemory Mate holder oversikt over om metadataene i en fil allerede er konsolidert, så dette skjer bare én gang.",
                 "DA": "Første gang Memory Mate skriver metadata til en fil, konsolideres metadata,\n så alle data står i de rette metadata-tags.\nDu kan få Memory Mate til automatisk at konsolidere metadata på billeder i mapper\n i samme øjeblik du vælger mappen i Memory Mates fil-navigatoren (venstre del af vinduet).\n Memory Mate har styr på om metadata i en fil allerede er konsolideret, så det sker kun en gang.",
                 "EN": "The first time Memory Mate writes metadata to a file, the metadata is consolidated\n so that all information is placed in the correct metadata tags.\nYou can have Memory Mate automatically consolidate metadata on images in folders\n the moment you select the folder in Memory Mate's file navigator (the left part of the window).\nMemory Mate keeps track of whether the metadata in a file has already been consolidated, so it only happens once.",
                 "FR": "La première fois que Memory Mate écrit des métadonnées dans un fichier, les métadonnées sont consolidées\n afin que toutes les informations soient placées dans les bons champs de métadonnées.\nVous pouvez demander à Memory Mate de consolider automatiquement les métadonnées des images dans les dossiers\n dès que vous sélectionnez le dossier dans le navigateur de fichiers de Memory Mate (partie gauche de la fenêtre).\nMemory Mate vérifie si les métadonnées d’un fichier ont déjà été consolidées, donc cela ne se produit qu’une seule fois.",
@@ -780,6 +1197,7 @@ class Texts:
                 "IT": "La prima volta che Memory Mate scrive metadati in un file, i metadati vengono consolidati\n in modo che tutte le informazioni siano inserite nei tag di metadati corretti.\nPuoi fare in modo che Memory Mate consolidi automaticamente i metadati delle immagini nelle cartelle\n non appena selezioni la cartella nel navigatore di file di Memory Mate (parte sinistra della finestra).\nMemory Mate tiene traccia se i metadati in un file sono già stati consolidati, quindi questo avviene solo una volta."
             },
             "settings_lightroom_tab_title": {
+                "NO": "Lightroom",
                 "DA": "Lightroom",
                 "EN": "Lightroom",
                 "FR": "Lightroom",
@@ -790,6 +1208,7 @@ class Texts:
                 "IT": "Lightroom"
             },
             "settings_lr_integration_headline": {
+                "NO": "Lightroom-integrasjon:",
                 "DA": "Lightroom-integration:",
                 "EN": "Lightroom-integration:",
                 "FR": "Intégration Lightroom:",
@@ -800,6 +1219,7 @@ class Texts:
                 "IT": "Integrazione Lightroom:"
             },
             "settings_labels_lr_integration_active": {
+                "NO": "Aktiver integrasjon",
                 "DA": "Aktiver integration",
                 "EN": "Activate Integration",
                 "FR": "Activer l'intégration",
@@ -810,6 +1230,7 @@ class Texts:
                 "IT": "Attiva integrazione"
             },
             "settings_lr_integration_explanation": {
+                "NO": "Lightroom-integrasjonen oppdaterer filnavnene i Lightroom Classic-katalogen din\nnår du bruker funksjonen «Standardiser filnavn» i Memory Mate.",
                 "DA": "Lightroom integrationen opdaterer filnavnene i dit Lightroom Classic katalog\nnår du bruger \"Standardiser filnavne\"-funktionen i Memory Mate.",
                 "EN": "The Lightroom Integration will update filenames in your Lightroom Classic Catalogue\nwhen you use the \"Standardise Filenames\"-functionality in Memory Mate.",
                 "FR": "L'intégration de Lightroom mettra à jour les noms de fichiers dans votre catalogue Lightroom Classic\nlorsque vous utilisez la fonctionnalité \"Standardiser les noms de fichiers\" dans Memory Mate.",
@@ -820,6 +1241,7 @@ class Texts:
                 "IT": "L'integrazione con Lightroom aggiornerà i nomi dei file nel tuo catalogo Lightroom Classic\nquando utilizzi la funzione \"Standardizza nomi file\" in Memory Mate."
             },
             "settings_labels_lr_db_file": {
+                "NO": "Lightroom-katalogfil",
                 "DA": "Lightroom katalog-fil",
                 "EN": "Lightroom Catalog File",
                 "FR": "Fichier de catalogue Lightroom",
@@ -830,6 +1252,7 @@ class Texts:
                 "IT": "File catalogo di Lightroom"
             },
             "settings_lr_file_selector_placeholder_text": {
+                "NO": "Klikk for å velge Lightroom-katalogfil (.lrcat)",
                 "DA": "Klik for at vælge Lightroom katalog-fil (.lrcat)",
                 "EN": "Click to select Lightroom Catalogue File (.lrcat)",
                 "FR": "Cliquez pour sélectionner le fichier de catalogue Lightroom (.lrcat)",
@@ -840,6 +1263,7 @@ class Texts:
                 "IT": "Fai clic per selezionare il file catalogo di Lightroom (.lrcat)"
             },
             "settings_lr_file_selector_title": {
+                "NO": "Velg .lrcat-filen",
                 "DA": "Peg på .lrcat filen",
                 "EN": "Pick the .lrcat file",
                 "FR": "Sélectionnez le fichier .lrcat",
@@ -850,6 +1274,7 @@ class Texts:
                 "IT": "Seleziona il file .lrcat"
             },
             "settings_garmin_tab_title": {
+                "NO": "Garmin",
                 "DA": "Garmin",
                 "EN": "Garmin",
                 "FR": "Garmin",
@@ -860,6 +1285,7 @@ class Texts:
                 "IT": "Garmin"
             },
             "settings_garmin_integration_headline": {
+                "NO": "Garmin-integrasjon:",
                 "DA": "Garmin-integration:",
                 "EN": "Garmin-integration:",
                 "FR": "Intégration Garmin:",
@@ -870,6 +1296,7 @@ class Texts:
                 "IT": "Integrazione Garmin:"
             },
             "settings_labels_garmin_integration_active": {
+                "NO": "Aktiver integrasjon",
                 "DA": "Aktiver integration",
                 "EN": "Activate Integration",
                 "FR": "Activer l'intégration",
@@ -880,6 +1307,7 @@ class Texts:
                 "IT": "Attiva integrazione"
             },
             "settings_garmin_integration_explanation": {
+                "NO": "Hvis du registrerer fotturene dine i Garmin Connect, kan du bruke rutedataene til å legge til geografisk plassering i bildene automatisk. Aktiver integrasjonen, og bruk deretter kontekstmenyen i filvisningen til å fylle ut eller overskrive manglende plasseringer for valgte filer og mapper.",
                 "DA": "Hvis du tracker dine vandreture i Garmin Connect, kan du bruge rutedata til automatisk at tilføje geo-lokation til dine billeder. Aktivér blot integrationen, og brug derefter kontekstmenuen i filoversigten til at udfylde eller overskrive manglende lokationer for markerede filer og mapper.",
                 "EN": "If you track your hikes in Garmin Connect, you can use the route data to automatically add geo-location to your photos. Simply activate the integration, then use the context menu in the file browser to fill in or overwrite missing locations for selected files and folders.",
                 "FR": "Si vous enregistrez vos randonnées dans Garmin Connect, vous pouvez utiliser les données de parcours pour ajouter automatiquement la géolocalisation à vos photos. Activez simplement l’intégration, puis utilisez le menu contextuel dans l’explorateur de fichiers pour compléter ou remplacer les localisations manquantes pour les fichiers et dossiers sélectionnés.",
@@ -889,7 +1317,107 @@ class Texts:
                 "SV": "Om du spelar in dina vandringar i Garmin Connect kan du använda ruttdatan för att automatiskt lägga till geolokalisering till dina bilder. Aktivera bara integrationen och använd sedan snabbmenyn i filvyn för att fylla i eller skriva över saknade platser för markerade filer och mappar.",
                 "IT": "Se registri le tue escursioni in Garmin Connect, puoi usare i dati del percorso per aggiungere automaticamente la geolocalizzazione alle tue foto. Attiva semplicemente l’integrazione e poi utilizza il menu contestuale nel file browser per compilare o sovrascrivere le località mancanti per i file e le cartelle selezionati."
             },
+            "settings_originals_locations_tab_title": {
+                "NO": "Bane til originaler",
+                "DA": "Sti til originaler",
+                "EN": "Path to Originals",
+                "FR": "Chemin des originaux",
+                "ES": "Ruta de los originales",
+                "DE": "Pfad zu den Originalen",
+                "FI": "Originaalien polku",
+                "SV": "Sökväg till original",
+                "IT": "Percorso degli originali"
+            },
+            "settings_originals_explanation": {
+                "NO": "Memory Mate kan hjelpe med praktisk håndtering av uredigerte originaler (som oftest RAW-filer, hvis de finnes). Du kan...\n  1. Hente originaler som hører til filene i en bildemappe, fra et minnekort\n  2. Slette eksisterende originaler som ikke er i bruk i en bildemappe\n  3. Lagre originaler fra en bildemappe (lager en kopi eller flytter RAW-filen hvis det også finnes en JPG-fil)\nFor at dette skal være mulig, må Memory Mate kjenne banen til originalene for hver bildelokasjon. Når du henter eller lagrer originaler, oppretter Memory Mate samme undermappestruktur for originalene som finnes for bildemappen",
+                "DA": "Memory Mate kan hjælpe med praktisk håndtering af de uredigerede originaler (oftest RAW-filer, hvis de findes). Du kan...\n  1. Hente originaler der hører til filerne i en foto-mappe fra et hukommelseskort\n  2. Slette allerede eksisterende originaler der ikke er i brug i en foto-mappe\n  3. Gemme originaler fra en foto-mappe (Laver en kopi eller flytter raw-fil, hvis jpg også eksisterer)\n For at det skal kunne lade sig gøre, skal Memory Mate kende stien til originaler for hver lokation af fotos. Memory Mate sørger for at lave samme undermappe-struktur for originalerne som eksisterer for foto-mappen, når du henter eller gemmer originaler",
+                "EN": "Memory Mate can help with the practical handling of the unedited originals (most often RAW files, if they exist). You can...\n  1. Fetch originals belonging to the files in a photo folder from a memory card\n  2. Delete existing originals that are not in use in a photo folder\n  3. Save originals from a photo folder (makes a copy or moves the raw file, if a jpg also exists)\n For this to be possible, Memory Mate needs to know the path to the originals for each location of photos. Memory Mate creates the same subfolder structure for the originals as exists for the photo folder when you fetch or save originals",
+                "FR": "Memory Mate peut aider à gérer concrètement les originaux non retouchés (le plus souvent des fichiers RAW, s'ils existent). Vous pouvez...\n  1. Récupérer depuis une carte mémoire les originaux correspondant aux fichiers d'un dossier de photos\n  2. Supprimer les originaux existants qui ne sont pas utilisés dans un dossier de photos\n  3. Enregistrer les originaux d'un dossier de photos (crée une copie ou déplace le fichier RAW si un JPG existe aussi)\n Pour cela, Memory Mate doit connaître le chemin des originaux pour chaque emplacement de photos. Memory Mate crée pour les originaux la même structure de sous-dossiers que celle du dossier de photos lors de la récupération ou de l'enregistrement des originaux",
+                "ES": "Memory Mate puede ayudarte con la gestión práctica de los originales sin editar (normalmente archivos RAW, si existen). Puedes...\n  1. Obtener desde una tarjeta de memoria los originales que corresponden a los archivos de una carpeta de fotos\n  2. Eliminar los originales existentes que no se usan en una carpeta de fotos\n  3. Guardar los originales de una carpeta de fotos (crea una copia o mueve el archivo RAW, si también existe un JPG)\n Para ello, Memory Mate necesita conocer la ruta de los originales de cada ubicación de fotos. Memory Mate crea para los originales la misma estructura de subcarpetas que existe en la carpeta de fotos al obtener o guardar originales",
+                "DE": "Memory Mate kann bei der praktischen Verwaltung der unbearbeiteten Originale helfen (meist RAW-Dateien, falls vorhanden). Du kannst...\n  1. Originale, die zu den Dateien in einem Fotoordner gehören, von einer Speicherkarte holen\n  2. Bereits vorhandene Originale löschen, die in einem Fotoordner nicht verwendet werden\n  3. Originale aus einem Fotoordner speichern (erstellt eine Kopie oder verschiebt die RAW-Datei, falls auch ein JPG existiert)\n Damit das möglich ist, muss Memory Mate den Pfad zu den Originalen für jeden Fotostandort kennen. Memory Mate erstellt beim Holen oder Speichern von Originalen dieselbe Unterordnerstruktur für die Originale wie im Fotoordner",
+                "FI": "Memory Mate auttaa muokkaamattomien originaalien (yleensä RAW-tiedostojen, jos niitä on) käytännön hallinnassa. Voit...\n  1. Hakea muistikortilta kuvakansion tiedostoihin kuuluvat originaalit\n  2. Poistaa olemassa olevat originaalit, joita ei käytetä kuvakansiossa\n  3. Tallentaa originaalit kuvakansiosta (tekee kopion tai siirtää RAW-tiedoston, jos myös JPG on olemassa)\n Tämän mahdollistamiseksi Memory Maten täytyy tietää originaalien polku jokaiselle kuvien sijainnille. Memory Mate luo originaaleille saman alikansiorakenteen, joka kuvakansiossa on, kun haet tai tallennat originaaleja",
+                "SV": "Memory Mate kan hjälpa till med praktisk hantering av de oredigerade originalen (oftast RAW-filer, om de finns). Du kan...\n  1. Hämta original som hör till filerna i en fotomapp från ett minneskort\n  2. Ta bort befintliga original som inte används i en fotomapp\n  3. Spara original från en fotomapp (skapar en kopia eller flyttar RAW-filen, om det även finns en JPG)\n För att detta ska fungera måste Memory Mate känna till sökvägen till originalen för varje fotoplats. Memory Mate skapar samma undermappsstruktur för originalen som finns för fotomappen när du hämtar eller sparar original",
+                "IT": "Memory Mate può aiutare nella gestione pratica degli originali non modificati (di solito file RAW, se presenti). Puoi...\n  1. Recuperare da una scheda di memoria gli originali corrispondenti ai file di una cartella di foto\n  2. Eliminare gli originali esistenti che non sono utilizzati in una cartella di foto\n  3. Salvare gli originali di una cartella di foto (crea una copia o sposta il file RAW, se esiste anche un JPG)\n Perché ciò sia possibile, Memory Mate deve conoscere il percorso degli originali per ogni posizione delle foto. Memory Mate crea per gli originali la stessa struttura di sottocartelle della cartella di foto quando recuperi o salvi gli originali"
+            },
+            "settings_originals_photo_location_label": {
+                "NO": "Mappe med bilder",
+                "DA": "Mappe med fotos",
+                "EN": "Folder with Photos",
+                "FR": "Dossier des photos",
+                "ES": "Carpeta con fotos",
+                "DE": "Ordner mit Fotos",
+                "FI": "Kansio, jossa on kuvat",
+                "SV": "Mapp med foton",
+                "IT": "Cartella con le foto"
+            },
+            "settings_originals_originals_location_label": {
+                "NO": "Mappe med originaler",
+                "DA": "Mappe med originaler",
+                "EN": "Folder with Originals",
+                "FR": "Dossier des originaux",
+                "ES": "Carpeta con originales",
+                "DE": "Ordner mit Originalen",
+                "FI": "Kansio, jossa on originaalit",
+                "SV": "Mapp med original",
+                "IT": "Cartella con gli originali"
+            },
+            "settings_originals_photo_location_placeholder": {
+                "NO": "Klikk for å velge mappe med bilder",
+                "DA": "Klik for at vælge mappe med fotos",
+                "EN": "Click to choose Folder with Photos",
+                "FR": "Cliquez pour choisir le dossier des photos",
+                "ES": "Haz clic para elegir la carpeta con fotos",
+                "DE": "Klicken, um den Ordner mit Fotos auszuwählen",
+                "FI": "Valitse kansio, jossa on kuvat, napsauttamalla",
+                "SV": "Klicka för att välja mapp med foton",
+                "IT": "Clicca per scegliere la cartella con le foto"
+            },
+            "settings_originals_originals_location_placeholder": {
+                "NO": "Klikk for å velge mappe med originaler",
+                "DA": "Klik for at vælge mappe med originaler",
+                "EN": "Click to choose Folder with Originals",
+                "FR": "Cliquez pour choisir le dossier des originaux",
+                "ES": "Haz clic para elegir la carpeta con originales",
+                "DE": "Klicken, um den Ordner mit Originalen auszuwählen",
+                "FI": "Valitse kansio, jossa on originaalit, napsauttamalla",
+                "SV": "Klicka för att välja mapp med original",
+                "IT": "Clicca per scegliere la cartella con gli originali"
+            },
+            "settings_originals_delete_pair_button": {
+                "NO": "Slett",
+                "DA": "Slet",
+                "EN": "Delete",
+                "FR": "Supprimer",
+                "ES": "Eliminar",
+                "DE": "Löschen",
+                "FI": "Poista",
+                "SV": "Ta bort",
+                "IT": "Elimina"
+            },
+            "settings_originals_add_pair_button": {
+                "NO": "Legg til",
+                "DA": "Tilføj",
+                "EN": "Add",
+                "FR": "Ajouter",
+                "ES": "Añadir",
+                "DE": "Hinzufügen",
+                "FI": "Lisää",
+                "SV": "Lägg till",
+                "IT": "Aggiungi"
+            },
+            "settings_originals_choose_folder_title": {
+                "NO": "Velg mapper",
+                "DA": "Vælg mapper",
+                "EN": "Chose folders",
+                "FR": "Choisir des dossiers",
+                "ES": "Elegir carpetas",
+                "DE": "Ordner auswählen",
+                "FI": "Valitse kansiot",
+                "SV": "Välj mappar",
+                "IT": "Scegli le cartelle"
+            },
             "preview_menu_open_in_default_program": {
+                "NO": "Åpne",
                 "DA": "Åben",
                 "EN": "Open",
                 "FR": "Ouvrir",
@@ -900,6 +1428,7 @@ class Texts:
                 "IT": "Apri"
               },
             "preview_menu_open_in_browser": {
+                "NO": "Åpne i nettleser",
                 "DA": "Åben i webbrowser",
                 "EN": "Open in Web Browser",
                 "FR": "Ouvrir dans le navigateur Web",
@@ -910,6 +1439,7 @@ class Texts:
                 "IT": "Apri nel browser web"
             },
             "lr_filename_update_error_title": {
+                "NO": "Kunne ikke oppdatere filnavn i Lightroom",
                 "DA": "Filnavne kunne ikke opdateres i Lightroom",
                 "EN": "Error updating Filenames in Lightroom",
                 "FR": "Erreur lors de la mise à jour des noms de fichiers dans Lightroom",
@@ -920,6 +1450,7 @@ class Texts:
                 "IT": "Errore durante l'aggiornamento dei nomi file in Lightroom"
             },
             "lr_filename_update_error_msg": {
+                "NO": "Filnavn i Lightroom kan ikke oppdateres mens programmet kjører. Lukk Lightroom og prøv igjen, eller prøv senere",
                 "DA": "Filnavne kan ikke opdateres i Lightroom når programmet kører. Luk Lightroom og prøv igen, eller prøv senere",
                 "EN": "Filenames in Lightroom can't be updated while the program is running. Close Lightroom and retry, or try later",
                 "FR": "Les noms de fichiers dans Lightroom ne peuvent pas être mis à jour lorsque le programme est en cours d'exécution. Fermez Lightroom et réessayez, ou essayez plus tard",
@@ -930,6 +1461,7 @@ class Texts:
                 "IT": "I nomi dei file in Lightroom non possono essere aggiornati mentre il programma è in esecuzione. Chiudi Lightroom e riprova, oppure riprova più tardi"
             },
             "lr_filename_update_retry": {
+                "NO": "Prøv igjen",
                 "DA": "Prøv igen",
                 "EN": "Retry",
                 "FR": "Réessayer",
@@ -940,6 +1472,7 @@ class Texts:
                 "IT": "Riprova"
             },
             "lr_filename_update_later": {
+                "NO": "Senere",
                 "DA": "Senere",
                 "EN": "Later",
                 "FR": "Plus tard",
@@ -950,6 +1483,7 @@ class Texts:
                 "IT": "Più tardi"
             },
             "standardize_dialog_title": {
+                "NO": "Standardiser filnavn",
                 "DA": "Standardiser filnavne",
                 "EN": "Standardize Filenames",
                 "FR": "Standardiser les noms de fichiers",
@@ -960,6 +1494,7 @@ class Texts:
                 "IT": "Standardizza nomi file"
             },
             "standardize_dialog_prefix_label": {
+                "NO": "Prefiks",
                 "DA": "Præfiks",
                 "EN": "Prefix",
                 "FR": "Préfixe",
@@ -970,6 +1505,7 @@ class Texts:
                 "IT": "Prefisso"
             },
             "standardize_dialog_number_pattern_label": {
+                "NO": "Tallmønster",
                 "DA": "Talmønster",
                 "EN": "Number Pattern",
                 "FR": "Modèle numérique",
@@ -980,6 +1516,7 @@ class Texts:
                 "IT": "Schema numerico"
             },
             "standardize_dialog_postfix_label": {
+                "NO": "Suffiks",
                 "DA": "Suffiks",
                 "EN": "Postfix",
                 "FR": "Suffixe",
@@ -988,7 +1525,61 @@ class Texts:
                 "FI": "Jälkiliite",
                 "SV": "Suffix",
                 "IT": "Suffisso"
-            }
+            },
+            "release_check_update_available": {
+                "NO": "Oppdatering tilgjengelig",
+                "DA": "Opdatering er tilgængelig",
+                "EN": "Update available",
+                "FR": "Mise à jour disponible",
+                "ES": "Actualización disponible",
+                "DE": "Update verfügbar",
+                "FI": "Päivitys saatavilla",
+                "SV": "Uppdatering tillgänglig",
+                "IT": "Aggiornamento disponibile"
+            },
+            "release_check_new_release_available": {
+                "NO": "Memory Mate <new_release> er tilgjengelig",
+                "DA": "Memory Mate <new_release> er tilgængelig",
+                "EN": "Memory Mate <new_release> is available",
+                "FR": "Memory Mate <new_release> est disponible",
+                "ES": "Memory Mate <new_release> está disponible",
+                "DE": "Memory Mate <new_release> ist verfügbar",
+                "FI": "Memory Mate <new_release> on saatavilla",
+                "SV": "Memory Mate <new_release> är tillgänglig",
+                "IT": "Memory Mate <new_release> è disponibile"
+            },
+            "release_check_current_release": {
+                "NO": "Du bruker <old_release>",
+                "DA": "Du bruger <old_release>",
+                "EN": "You are using <old_release>",
+                "FR": "Vous utilisez <old_release>",
+                "ES": "Está utilizando <old_release>",
+                "DE": "Sie verwenden <old_release>",
+                "FI": "Käytössäsi on <old_release>",
+                "SV": "Du använder <old_release>",
+                "IT": "Stai utilizzando <old_release>"
+            },
+            "release_check_update_now": {
+                "NO": "Oppdater nå",
+                "DA": "Opdater nu",
+                "EN": "Update now",
+                "FR": "Mettre à jour maintenant",
+                "ES": "Actualizar ahora",
+                "DE": "Jetzt aktualisieren",
+                "FI": "Päivitä nyt",
+                "SV": "Uppdatera nu",
+                "IT": "Aggiorna ora"
+            },
+            "release_check_update_later": {
+                "NO": "Oppdater senere",
+                "DA": "Opdater senere",
+                "EN": "Update later",
+                "FR": "Mettre à jour plus tard",
+                "ES": "Actualizar más tarde",
+                "DE": "Später aktualisieren",
+                "FI": "Päivitä myöhemmin",
+                "SV": "Uppdatera senare",
+                "IT": "Aggiorna più tardi"
+            },
         }
-
 Texts._initialize()
