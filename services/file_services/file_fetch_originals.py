@@ -4,10 +4,9 @@ import shutil
 from PyQt6.QtCore import QObject, pyqtSignal
 
 from configuration.settings import Settings
-from configuration.language import Texts
 from services.file_services.file_split_name import splitFileName
 from services.file_services.file_get_list import getFileList
-
+from services.file_services.path_get_originals_path import getOriginalsPath,getPhotosPath,isOriginalsPath
 
 class FetchOriginals(QObject):
     progress_init_signal = pyqtSignal(int)       # Sends number of entries to be processed
@@ -18,7 +17,11 @@ class FetchOriginals(QObject):
     def __init__(self,source,target, await_start_signal=False):
         # target is a folder
         super().__init__()
-        self.target=target
+        if isOriginalsPath(target):
+            self.target = getPhotosPath(target)
+        else:
+            self.target = target
+
         self.source=source
         if not await_start_signal:
             self.start()
@@ -49,7 +52,9 @@ class FetchOriginals(QObject):
             return
 
         # Create originals folder if it does not exist
-        originals_path = self.target + '/' + Texts.get('originals_folder_name')
+        originals_path = getOriginalsPath(self.target)
+        if not originals_path:
+            return
         os.makedirs(originals_path,exist_ok=True)  #Create originals folder if it is missing
 
         # Get files from source (Normally memory-card)

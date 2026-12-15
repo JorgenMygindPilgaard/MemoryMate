@@ -1,4 +1,3 @@
-import copy
 import time
 
 from PyQt6.QtCore import QObject, pyqtSignal
@@ -16,7 +15,7 @@ class CopyLogicalTags(QObject):
     done_signal = pyqtSignal()
     error_signal = pyqtSignal(Exception, bool)     #Sends exception and retry_allowed (true/false)
 
-    def __init__(self, source, target, logical_tags, match_file_name=False, overwrite=True, await_start_signal=False):
+    def __init__(self, source, target, logical_tags, operation_id=None, match_file_name=False, overwrite=True, await_start_signal=False):
         super().__init__()
 
 #       Source and target converted to list of files
@@ -29,6 +28,7 @@ class CopyLogicalTags(QObject):
         self.logical_tags=logical_tags
         self.overwrite = overwrite
         self.match_file_name = match_file_name
+        self.operation_id = operation_id
 
         # source can be
         # 1. ("file_path_list",(a list of paths to dirs and/or files)),
@@ -137,7 +137,7 @@ class CopyLogicalTags(QObject):
                 target_tag_values[logical_tag] = source_tag_value
             if target_tag_values == {}:
                 continue
-            target_file_metadata.setLogicalTagValues(logical_tag_values=target_tag_values, overwrite=self.overwrite)
+            target_file_metadata.setLogicalTagValues(logical_tag_values=target_tag_values, operation_id=self.operation_id,overwrite=self.overwrite)
             if target_file_metadata.getStatus() == '':
                 file_metadata_pasted_emitter = FileMetadataPastedEmitter.getInstance()
                 file_metadata_pasted_emitter.emit(target_file_name)

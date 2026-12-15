@@ -1,8 +1,11 @@
 from view.windows.login_window import LoginWindow
 from PyQt6.QtCore import QObject, QThread, QCoreApplication, QTimer, pyqtSignal
-from garminconnect import Garmin, GarminConnectConnectionError, GarminConnectAuthenticationError
-from garth.exc import GarthException, GarthHTTPError
-import requests
+from garminconnect import (
+    Garmin,
+    GarminConnectAuthenticationError,
+    GarminConnectConnectionError,
+    GarminConnectTooManyRequestsError,
+)
 import keyring
 from configuration.paths import Paths
 from configuration.language import Texts
@@ -42,6 +45,7 @@ class GarminIntegration(QObject):
                 self.garmin_api = self.__garminApiTokenLogin()
             except Exception as e:
                 if 'NameResolutionError' in str(e):
+                    print(str(e))
                     raise Exception('no internet')
                 else:   # All other exceptions: Try password-login
                     self.garmin_api = self.__garminApiPasswordLogin()
@@ -54,20 +58,21 @@ class GarminIntegration(QObject):
             self.stop()
 
             # Logout
-            self.garmin_api.logout()
+            self.garmin_api.logout(Paths.get("garmin_token"))
             self.garmin_api = None
             GarminIntegrationEventEmitter.getInstance().emit("not logged in")
+            self.__removeLegacyGarminTokens()
 
-            # Delete token (Will enable login with new user afterwards)
-            for filename in os.listdir(Paths.get("garmin_token")):
-                file_path = os.path.join(Paths.get("garmin_token"), filename)
-                try:
-                    if os.path.isfile(file_path) or os.path.islink(file_path):
-                        os.remove(file_path)  # remove file or symlink
-                    elif os.path.isdir(file_path):
-                        os.rmdir(file_path)  # remove empty directory
-                except Exception as e:
-                    print(f"Failed to delete {file_path}. Reason: {e}")
+    def __removeLegacyGarminTokens(self):
+        token_path = Paths.get("garmin_token")
+        for filename in ("oauth1_token.json", "oauth2_token.json"):
+            file_path = os.path.join(token_path, filename)
+            try:
+                os.remove(file_path)
+            except FileNotFoundError:
+                pass
+            except OSError as e:
+                print(f"Failed to delete {file_path}. Reason: {e}")
 
     def __garminApiTokenLogin(self):
         garmin_api = Garmin()
@@ -88,7 +93,7 @@ class GarminIntegration(QObject):
 
             try:
                 garmin_api = Garmin(email=user, password=password, is_cn=False, return_on_mfa=True)
-                result1, result2 = garmin_api.login()
+                result1, result2 = garmin_api.login(Paths.get("garmin_token"))
                 if result1 == "needs_mfa":
                     login_window = LoginWindow(title=Texts.get("garmin_login_window_title"),
                                                user=user,
@@ -103,22 +108,28 @@ class GarminIntegration(QObject):
                         raise Exception('cancel')
                     try:
                         garmin_api.resume_login(result2, mfa_code)
-                    except GarthHTTPError as garth_error:
-                        # Handle specific HTTP errors from MFA
-                        error_str = str(garth_error)
-                        if "429" in error_str and "Too Many Requests" in error_str:
-                            message = Texts.get('login_window_message_too_many_attempts')
-                            continue
-                        elif "401" in error_str or "403" in error_str:
-                            message = Texts.get('login_window_message_mfa_code_wrong')
-                            continue
-                        else:
-                            message = 'login_window_message_mfa_authentication_failed'
-                            continue
-                    except GarthException:
-                        message = 'login_window_message_mfa_authentication_failed'
+                    except GarminConnectTooManyRequestsError:
+                        message = Texts.get('login_window_message_too_many_attempts')
+                        continue
+                    except GarminConnectAuthenticationError:
+                        message = Texts.get('login_window_message_mfa_code_wrong')
+                        continue
+                    except GarminConnectConnectionError:
+                        message = Texts.get('login_window_message_mfa_authentication_failed')
                         continue
 
+            except GarminConnectTooManyRequestsError:
+                message = Texts.get('login_window_message_too_many_attempts')
+                continue
+            except GarminConnectAuthenticationError:
+                message = Texts.get('login_window_message_user_or_password_wrong')
+                continue
+            except GarminConnectConnectionError as e:
+                if 'NameResolutionError' in str(e):
+                    message = Texts.get('login_window_message_connection_error')
+                else:
+                    message = str(e)
+                continue
             except Exception as e:
                 if '401 Client Error: Unauthorized' in str(e):
                     message = Texts.get('login_window_message_user_or_password_wrong')
@@ -130,7 +141,8 @@ class GarminIntegration(QObject):
                     message = str(e)
                     continue
 
-            garmin_api.garth.dump(Paths.get("garmin_token"))
+            garmin_api.client.dump(Paths.get("garmin_token"))
+            self.__removeLegacyGarminTokens()
             self.__storeEmail(user)
             return garmin_api
 

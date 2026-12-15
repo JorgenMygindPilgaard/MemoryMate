@@ -1,5 +1,6 @@
 import json
 import os
+from platformdirs import user_pictures_dir
 from configuration.paths import Paths
 
 class Settings():
@@ -23,7 +24,8 @@ class Settings():
     def _patchDefaultValues():
         if Settings.get("languages") is None:
             Settings.set("languages",
-                         {"DA": "Danish",
+                         {"NO": "Norwegian",
+                                     "DA": "Danish",
                                      "EN": "English",
                                      "FR": "French",
                                      "ES": "Spanish",
@@ -46,7 +48,7 @@ class Settings():
         if Settings.get("file_types") is None:
             Settings.set("file_types", ["jpg", "jpeg", "png", "bmp", "cr3", "cr2", "dng", "arw", "nef", "heic","tif", "tiff", "gif", "mp4", "m4v", "mov", "avi", "m2t", "m2ts", "mts"])
         if Settings.get("raw_file_types") is None:
-            Settings.set("raw_file_types", ["cr3", "cr2", "arw", "nef", "dng"])
+            Settings.set("raw_file_types", ["cr3", "cr2", "arw", "nef", "dng","avi"])
         if Settings.get("sidecar_file_source_ids") is None:
             Settings.set("sidecar_file_source_ids",{"JSON": {"file_name_pattern": "<file_name>.<ext>.json"}})
         if Settings.get("logical_tags") is None:
@@ -714,6 +716,15 @@ class Settings():
                                       ],
                 "file_name_prefix": ["copy_of_"]})
 
+        if Settings.get("originals_locations") is None or len(Settings.get("originals_locations"))==0:
+            user_pic_dir = user_pictures_dir().replace('\\', '/')+'/'
+            Settings.set("originals_locations", [
+                {
+                    "photo_location": user_pic_dir,
+                    "originals_location": user_pic_dir+'originals'
+                }
+            ])
+
     @staticmethod
     def writeSettingsFile():
         file_settings = {}
@@ -724,6 +735,9 @@ class Settings():
         file_settings['lr_integration_active'] = Settings.get('lr_integration_active')
         file_settings['lr_db_path'] = Settings.get('lr_db_path')
         file_settings['garmin_integration_active'] = Settings.get('garmin_integration_active')
+        file_settings['originals_locations'] = Settings.get('originals_locations')
+        file_settings['downloading_version'] = Settings.get('downloading_version')
+        file_settings['downloaded_version'] = Settings.get('downloaded_version')
         settings_json_object = json.dumps(file_settings, indent=4)
         with open(Paths.get('settings'), "w") as outfile:
             outfile.write(settings_json_object)
@@ -735,7 +749,7 @@ class Settings():
         Settings.set('old_version',Settings.get('version'))  # Old version from file. (might come in handy to know that version has changed)
 
 #---------------------------Correct version here when deploying a new version of Memory Mate----------------------------
-        Settings.set('version','4.0.1')
+        Settings.set('version','5.0.0')
 # ----------------------------------------------------------------------------------------------------------------------
 
         Settings.writeSettingsFile()

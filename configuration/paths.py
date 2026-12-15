@@ -24,8 +24,9 @@ class Paths:
         else:                           # Execute in debugging
             Paths.paths['resources']='resources'
 
-
-
+        Paths.paths['exif_work_area']=os.path.join(Paths.paths['data'], "exif_work_area")
+        if not os.path.isdir(Paths.paths['exif_work_area']):
+            os.mkdir(Paths.paths['exif_work_area'])
 
 
         Paths.paths['settings']=os.path.join(Paths.paths['data'], "settings.json")  # Path to settings-file
@@ -34,7 +35,9 @@ class Paths:
         Paths.paths['ui_status']=os.path.join(Paths.paths['data'], "ui_status.json")
         Paths.paths['current_image']=os.path.join(Paths.paths['data'], "current_image.html")
         Paths.paths['gps_location_db']=os.path.join(Paths.paths['data'], "gps_location.db")
+        Paths.paths['metadata_operations_log']=os.path.join(Paths.paths['data'], "metadata_operations_log.jsonl")
         Paths.paths['garmin_token']=os.path.join(os.path.expanduser("~"),"memorymate_garmin_token")
+        Paths.paths['installation_file']=os.path.join(Paths.paths['data'], "install.exe")
 
 
 Paths._initialize()

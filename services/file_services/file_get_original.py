@@ -1,4 +1,5 @@
 import os
+from services.file_services.path_get_originals_path import getOriginalsPath
 
 from configuration.language import Texts
 from configuration.settings import Settings
@@ -7,7 +8,7 @@ from services.file_services.file_get_list import getFileList
 
 def fileGetOriginal(file):
     split_file_name = splitFileName(file)
-    originals_path = split_file_name[0] + '/' + Texts.get('originals_folder_name')
+    originals_path = getOriginalsPath(file)
     if not os.path.isdir(originals_path):  # Nothing to do if originals does not exist
         return None
 

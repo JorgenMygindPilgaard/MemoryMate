@@ -6,6 +6,8 @@ from services.queue_services.memory_queue import MemoryQueue
 
 class Queue(QObject):
     queue_size_changed = pyqtSignal(int)
+    queue_paused = pyqtSignal()
+    queue_resumed = pyqtSignal()
     instance_index = {}
     get_instance_active = False
 
@@ -43,6 +45,15 @@ class Queue(QObject):
     def enqueue(self,data,unique_data=None):    # If Queue already holds an entry with data as in unique_data, queuing i skipped
         self.queue_manager.enqueue(data,unique_data)
 
+    def dequeue(self):
+        return self.queue_manager.dequeue()
+
+    def changeQueue(self, queue_changes=[]):
+        self.queue_manager.changeQueue(queue_changes)
+
+    def deleteEntries(self,delete_criteria):
+        return self.queue_manager.deleteEntries(delete_criteria)    # Delete criteria is a dictionary with key/value pairs that should match
+
     def start(self):
         if not self.queue_worker_running:
             self.queue_worker_running = True
@@ -63,17 +74,22 @@ class Queue(QObject):
         if self.queue_worker_paused:
             return
         self.queue_worker_paused = True
+        self.queue_paused.emit()
 
     def resume(self):
         if not self.queue_worker_paused:
             return
         self.queue_worker_paused = False
+        self.queue_resumed.emit()
 
     def entries(self):
         return self.queue_manager.entries()
 
     def size(self):
         return self.queue_manager.size()
+
+    def isPaused(self):
+        return self.queue_worker_paused
 
     def onWorkerWaiting(self):
         self.queue_worker_running = True
