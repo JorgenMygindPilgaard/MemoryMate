@@ -129,6 +129,7 @@ class LogRollback():
                     if file_metadata is not None:
                         file_metadata.setLogicalTagValues(restore_values)
 
+
     def __redoRenameFiles(self, operation_info):
         files = operation_info.get("data", {}).get("files")
         if files is not None:
