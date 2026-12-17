@@ -749,7 +749,7 @@ class Settings():
         Settings.set('old_version',Settings.get('version'))  # Old version from file. (might come in handy to know that version has changed)
 
 #---------------------------Correct version here when deploying a new version of Memory Mate----------------------------
-        Settings.set('version','5.0.0')
+        Settings.set('version','5.0.1')
 # ----------------------------------------------------------------------------------------------------------------------
 
         Settings.writeSettingsFile()

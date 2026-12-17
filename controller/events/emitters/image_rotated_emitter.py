@@ -1,5 +1,6 @@
 from PyQt6.QtCore import QObject, pyqtSignal
 
+# This event is triggered by the click of rotation-icons in file-panel
 class ImageRotatedEmitter(QObject):
     instance = None
     rotate_signal = pyqtSignal(str)  # Filename
