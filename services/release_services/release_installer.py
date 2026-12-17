@@ -4,17 +4,8 @@ import subprocess
 from configuration.paths import Paths
 
 
-_SILENT_INSTALLER_ARGUMENTS = (
-    "/VERYSILENT",
-    "/SUPPRESSMSGBOXES",
-    "/NORESTART",
-    "/SP-",
-    "/CLOSEAPPLICATIONS"
-)
-
-
 def releaseInstaller(tag):
-    """Launch the downloaded release installer with Inno Setup's quiet options."""
+    """Launch the downloaded release installer with its interactive UI."""
     if not isinstance(tag, str) or not tag:
         raise ValueError("A release tag is required")
 
@@ -27,7 +18,7 @@ def releaseInstaller(tag):
         creation_flags = subprocess.CREATE_NEW_PROCESS_GROUP | subprocess.DETACHED_PROCESS
 
     return subprocess.Popen(
-        [installer_path, *_SILENT_INSTALLER_ARGUMENTS],
+        [installer_path],
         cwd=os.path.dirname(installer_path),
         stdin=subprocess.DEVNULL,
         stdout=subprocess.DEVNULL,

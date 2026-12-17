@@ -182,6 +182,7 @@ class MainWindow(QMainWindow):
 
         if answer == QMessageBox.StandardButton.Yes:
             releaseInstaller(version)
+            self.close()
 
     def closeEvent(self, event):
         log_viewer = self.log_icon.log_viewer
